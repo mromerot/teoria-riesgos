@@ -13,7 +13,7 @@ project:
   numbering:
     figure:
       template: Figura %s
-  exclude: ["fuentes/**", "plantilla/**", "scripts/**", "estilo/**", "plan/**", "CLAUDE.md", "book/03_amenazas/datos/**"]
+  exclude: ["fuentes/**", "plantilla/**", "scripts/**", "estilo/**", "plan/**", "CLAUDE.md", "book/03_amenazas/datos/**", "book/recursos/linea_base/datos/**", "book/recursos/linea_base/requirements.txt"]
   toc:
     - file: index.md
     - file: book/01_conceptos/index.md
@@ -75,6 +75,10 @@ project:
       children:
         - file: book/recursos/fuentes_colombia.md
         - file: book/recursos/glosario.md
+        - file: book/recursos/linea_base/index.md
+          children:
+            - file: book/recursos/linea_base/clima_departamental.ipynb
+              title: Clima departamental
 site:
   template: book-theme
   title: Teoría de riesgos

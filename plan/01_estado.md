@@ -103,6 +103,7 @@ Ver la tabla de la sección 3 de `plan/00_plan.md`. Resumen de lo que falta: el 
 |---|---|---|
 | 2026-11-01 | Andamiaje, partes 1 a 3 y 4, despliegue | F0 |
 | 2026-11-02 | HIPs: capítulo 1.6, subsección «Definición según los HIPs» en los 12 capítulos de amenaza, índice `fuentes/hips_281.csv`, plantilla con códigos HIP | Hecho |
+| 2026-11-21 | Recursos → «Línea base»: cuaderno `clima_departamental.ipynb` (TerraClimate, ONI, geoBoundaries, catálogo IDEAM; fuente `scripts/cuadernos/nbLB01.py`, entorno `_envs/linea-base`) | Hecho; interpretación por revisar, sin validar contra estaciones |
 | 2026-11-02 | Parte 5, glosario, 1.2 a 1.5, plantilla y skill, cuadernos 313 a 315, figura de ciclones, diseño, vendavales | F0 cerrada; plan escrito |
 
 ## Fuentes nuevas (carpeta referencia_colombia)
@@ -219,3 +220,9 @@ Resumen de todo lo abierto al cierre de la sesión. Estado: todo lo hecho está 
 - Skill `nueva-ciudad` actualizado con las reglas del contrato, de las huellas y de los términos de uso.
 - **Regla aplicada:** las cifras del piloto de Cali derivadas del catastro NO se publican en el libro (términos de la IDESC) y el piloto no está publicado: se resumen de forma cualitativa en recuadros «Observación propia, sin publicar (por verificar)». Cuando la Alcaldía autorice, se reemplazan por las cifras y por una cita al piloto.
 - Libro construido con `myst build --html` sin avisos. Sin commit ni despliegue.
+
+## Línea base: clima departamental (2026-11-21)
+
+- Cuaderno en `book/recursos/linea_base/`; se reconstruye con `python scripts/cuadernos/construir.py LB01` (entorno `_envs/linea-base`, `JUPYTER_DATA_DIR` vacío). La caché de TerraClimate (`datos/terraclimate_*.nc`) no se versiona.
+- Hallazgos: el catálogo del IDEAM (hp9r-jxuu) devuelve cada estación duplicada y con latitud y longitud intercambiadas en el campo anidado; el THREDDS de TerraClimate devolvía respuestas vacías, por lo que se usa la copia Zarr del Planetary Computer (hasta 2021).
+- Pendiente: validar contra estaciones largas del IDEAM; revisión de la interpretación por el autor; probar con otros departamentos; versión con ERA5-Land o CHIRPS hasta el año actual.

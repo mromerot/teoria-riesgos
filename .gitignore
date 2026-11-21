@@ -9,3 +9,6 @@ fuentes/vig/
 
 # Fichas de lectura (internas, no se publican)
 fuentes/fichas/
+
+# Línea base: caché grande de TerraClimate (los límites y el ONI sí se versionan)
+book/recursos/linea_base/datos/terraclimate_*.nc
