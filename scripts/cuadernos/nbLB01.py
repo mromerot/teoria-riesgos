@@ -16,12 +16,13 @@ md(r'''
 
 Una evaluación de riesgos por ciudad o departamento parte de una **línea base climática**: cuánto llueve, qué temperatura hay y cuánto varían de un año a otro. Sin esa referencia no se puede decir si un año fue seco, si una temporada de lluvias fue excepcional ni qué parte de la variación se debe al fenómeno ENSO (El Niño–Oscilación del Sur). La variabilidad interanual de la lluvia en Colombia está muy ligada al ENSO: en general, El Niño reduce la precipitación y La Niña la aumenta, con diferencias por región y por época del año {cite:p}`poveda2001seasonality,poveda2011hydroclimatic`.
 
-Este cuaderno responde cuatro preguntas para **un departamento de Colombia** (por defecto, Valle del Cauca; se cambia en una línea):
+Este cuaderno responde cinco preguntas para **un departamento de Colombia** (por defecto, Valle del Cauca; se cambia en una línea):
 
 1. ¿Cuál es la precipitación anual y la temperatura media anual, y cómo se distribuyen en el territorio y en el año?
 2. ¿Han cambiado a lo largo de 1958–2021?
 3. ¿Cómo difieren la precipitación y la temperatura anuales en años de **El Niño**, de **La Niña** y **neutrales**?
 4. ¿Cuán confiable es esa diferencia, dado el número de años disponibles?
+5. ¿Es estable en el tiempo la señal de 2 a 7 años que se asocia con el ENSO, o aparece y desaparece por décadas?
 
 El método es el de una climatología descriptiva con compuestos por fase ENSO. Se eligió porque es simple, transparente y repetible para cualquier departamento, y porque no exige modelos: solo datos observacionales y un índice oceánico. No evalúa amenaza ni riesgo; ofrece la referencia contra la cual medirlos (ver [](../../03_amenazas/308_sequia.md) y [](../../03_amenazas/305_inundacion.md)).
 ''')
@@ -32,7 +33,7 @@ md(r'''
 | Dato | Fuente y enlace exacto | Formato y resolución | Licencia | Límites |
 |---|---|---|---|---|
 | Precipitación mensual, temperatura máxima y mínima mensuales | TerraClimate {cite:p}`abatzoglou2018terraclimate`, copia en Zarr del Planetary Computer: [`az://cpdata/terraclimate.zarr`](https://cpdataeuwest.blob.core.windows.net/cpdata/terraclimate.zarr); ficha en [planetarycomputer.microsoft.com/dataset/terraclimate](https://planetarycomputer.microsoft.com/dataset/terraclimate) | Malla de 1/24° (unos 4 km), mensual, enero de 1958 a diciembre de 2021. Variables `ppt` (mm por mes), `tmax` y `tmin` (°C). EPSG:4326 | CC0 1.0 | No es una observación: interpola normales climáticas (WorldClim) con anomalías de otros conjuntos; en zonas con pocas estaciones, como el Pacífico y las vertientes andinas, la incertidumbre es mayor. La copia del Planetary Computer termina en 2021 |
-| Índice Oceánico de El Niño (ONI) | NOAA CPC {cite:p}`noaa2026oni`: [oni.ascii.txt](https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt) | Texto, una fila por trimestre móvil desde DJF 1950, en °C | Dominio público (NOAA) | El archivo crece cada mes. Se guarda una copia local y se usa solo hasta 2021; NOAA recalcula las anomalías con normales móviles de 30 años |
+| Índice Oceánico de El Niño (ONI) | NOAA CPC {cite:p}`noaa2026oni`: [oni.ascii.txt](https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt) | Texto, una fila por trimestre móvil desde DJF 1950, en °C | Dominio público (NOAA) | El archivo crece cada mes. Se guarda una copia local (consultada el 21 de noviembre de 2026, con datos hasta el trimestre ASO 2026). Se usa completo para describir los eventos recientes; en las comparaciones con la lluvia y la temperatura solo hasta 2021, que es lo que cubre TerraClimate. NOAA recalcula las anomalías con normales móviles de 30 años |
 | Límites departamentales | geoBoundaries {cite:p}`runfola2020geoboundaries`, versión fijada por commit: [geoBoundaries-COL-ADM1_simplified.geojson](https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/COL/ADM1/geoBoundaries-COL-ADM1_simplified.geojson) | GeoJSON, 33 unidades, geometría simplificada, EPSG:4326 | ODbL 1.0 (origen OpenStreetMap, 2017) | No es el límite oficial del DANE ni del IGAC; sirve para enmascarar una malla de 4 km, no para medir áreas ni linderos |
 | Estaciones del IDEAM | {cite:t}`ideam2026catalogo`: [hp9r-jxuu en datos.gov.co](https://www.datos.gov.co/resource/hp9r-jxuu.json); acceso por API tomado del cuaderno de {cite:t}`ladino2025atmoscol` | JSON (catálogo con posición, categoría y estado) | CC BY-SA 4.0 | Es el catálogo, no las series. Las series abiertas de precipitación y temperatura del IDEAM son demasiado cortas para este análisis (véase la sección 5) |
 
@@ -351,6 +352,72 @@ display(pd.crosstab(est["categoria"], est["estado"], margins=True, margins_name=
 ''')
 
 md(r'''
+### 3.6 Análisis de ondículas (wavelet)
+
+La comparación por fases promedia 64 años y supone que la relación con el ENSO es estable. Para comprobarlo se usa una **transformada de ondículas continua** de la anomalía mensual de lluvia: descompone la serie en periodos (de 6 meses a 16 años) y en el tiempo, de modo que se ve **cuándo** hay variabilidad en la banda del ENSO (2 a 7 años). El procedimiento sigue el cuaderno «Nino 3 SST Index» del Wavelet Cookbook de Project Pythia {cite:p}`schneck2024wavelet`, con la ondícula compleja de Morlet (ancho de banda 1,5, frecuencia central 1,0) de PyWavelets {cite:p}`lee2019pywavelets`, y la guía de {cite:t}`torrence1998practical`. Se añaden tres elementos que el cuaderno de referencia no trae y sin los cuales el escalograma no permite concluir:
+
+1. **Significancia.** Se compara la potencia con la de 300 series de ruido rojo (AR(1)) que tienen la misma varianza y la misma autocorrelación a un mes que la serie real; se marca lo que supera el percentil 95. Un pico sin esta prueba puede ser solo la memoria de la serie.
+2. **Cono de influencia.** Cerca de los bordes, la ondícula no cabe completa en la serie y la potencia no es confiable. El cono se calcula numéricamente: el tiempo que tarda en caer a e⁻² la potencia de un impulso en el borde, como en Torrence y Compo.
+3. **Una serie de referencia.** Se hace el mismo análisis con el ONI, para ver si la potencia en la banda ENSO de la lluvia sube y baja cuando lo hace la del océano.
+
+La serie se estandariza (media 0, desviación 1) y la potencia se divide por la escala para que los periodos largos no pesen más solo por su escala.
+''')
+
+code(r'''
+import pywt
+from importlib.metadata import version
+
+ONDICULA = "cmor1.5-1.0"           # Morlet complejo: ancho de banda 1,5; frecuencia central 1,0
+N_SUSTITUTOS = 300                 # series de ruido rojo para el umbral de significancia
+BANDA_ENSO = (2.0, 7.0)            # años
+PERIODOS = np.geomspace(6, 192, 56)   # meses (de 0,5 a 16 años)
+print("PyWavelets", version("PyWavelets"))
+
+def potencia_wavelet(x, periodos=PERIODOS, ondicula=ONDICULA):
+    """Potencia wavelet de una serie mensual (matriz periodos × tiempo), dividida por la escala.
+
+    `periodos` está en meses (paso de la serie = 1 mes). Con el método FFT, la serie se extiende con ceros en los bordes.
+    """
+    escalas = pywt.frequency2scale(ondicula, 1.0 / np.asarray(periodos))
+    coef, _ = pywt.cwt(np.asarray(x, dtype=float), escalas, ondicula, method="fft")
+    return np.abs(coef) ** 2 / escalas[:, None]
+
+def cono_influencia(n, periodos=PERIODOS, ondicula=ONDICULA):
+    """Meses desde cada borde en los que el efecto de borde es relevante (potencia de un impulso en el borde cae a e^-2)."""
+    impulso = np.zeros(n); impulso[0] = 1.0
+    p = potencia_wavelet(impulso, periodos, ondicula)
+    return np.array([np.argmax(fila <= fila[0] * np.exp(-2)) if (fila <= fila[0] * np.exp(-2)).any() else n for fila in p])
+
+def umbrales_ruido_rojo(x, rng, k=N_SUSTITUTOS, nivel=95):
+    """Umbral de significancia contra ruido rojo AR(1) con la autocorrelación de `x`.
+
+    Devuelve (alfa, umbral puntual por periodo, umbral del espectro global por periodo). El puntual es el percentil
+    `nivel` de la potencia de las `k` series sustitutas en todos los instantes; el global, el del promedio temporal.
+    """
+    alfa = float(np.corrcoef(x[:-1], x[1:])[0, 1])
+    n = len(x)
+    sus = np.empty((k, n)); sus[:, 0] = rng.standard_normal(k)
+    ruido = rng.standard_normal((k, n)) * np.sqrt(1 - alfa ** 2)
+    for t in range(1, n):
+        sus[:, t] = alfa * sus[:, t - 1] + ruido[:, t]
+    p = np.stack([potencia_wavelet(s) for s in sus])           # k × periodos × tiempo
+    return alfa, np.percentile(p, nivel, axis=(0, 2)), np.percentile(p.mean(axis=2), nivel, axis=0)
+
+def analisis_wavelet(serie, rng):
+    """Estandariza `serie` (pandas, mensual) y devuelve un diccionario con potencia, umbrales, cono y potencia en la banda ENSO."""
+    x = ((serie - serie.mean()) / serie.std()).to_numpy()
+    P = potencia_wavelet(x)
+    alfa, umbral, umbral_glob = umbrales_ruido_rojo(x, rng)
+    en_banda = (PERIODOS / 12 >= BANDA_ENSO[0]) & (PERIODOS / 12 <= BANDA_ENSO[1])
+    coi = cono_influencia(len(x))
+    pos = np.arange(len(x)); margen = coi[en_banda].max()      # solo se usan los meses donde TODA la banda queda fuera del cono
+    valido = (pos >= margen) & (pos < len(x) - margen)
+    banda = pd.Series(P[en_banda].mean(axis=0), index=serie.index)
+    return {"P": P, "alfa": alfa, "umbral": umbral, "umbral_glob": umbral_glob, "global": P.mean(axis=1),
+            "coi": coi, "banda": banda, "banda_valida": banda.where(valido), "en_banda": en_banda}
+''')
+
+md(r'''
 ## 4. Resultados e interpretación
 
 ### 4.1 Dónde está el departamento y qué estaciones lo observan
@@ -470,16 +537,30 @@ Primero, la serie del ONI con las fases que resultan del criterio de NOAA, y la 
 
 code(r'''
 fig, ax = plt.subplots(figsize=(11, 3.4))
-o = oni.loc[f"{PRIMER_ANIO}":f"{ULTIMO_ANIO}"]
+o = oni.loc[f"{PRIMER_ANIO}":]                      # el ONI completo, hasta el último trimestre publicado
+anios_oni = fase_por_anio_enso(oni, fase_oni, PRIMER_ANIO, o.index.max().year - 1)
 ax.fill_between(o.index, 0, o, where=(o >= 0), color=ROJO, alpha=0.5, step="mid")
 ax.fill_between(o.index, 0, o, where=(o < 0), color=AZUL, alpha=0.5, step="mid")
 ax.axhline(UMBRAL_ONI, color="k", lw=0.6, ls="--"); ax.axhline(-UMBRAL_ONI, color="k", lw=0.6, ls="--")
-for y, fila in anios.iterrows():
+for y, fila in anios_oni.iterrows():
     if fila["fase"] != "Neutral":
         ax.axvspan(pd.Timestamp(y, 7, 1), pd.Timestamp(y + 1, 7, 1), ymin=0.94, ymax=1, color=COLOR_FASE[fila["fase"]])
+ax.axvline(pd.Timestamp(ULTIMO_ANIO, 12, 31), color="k", lw=1, ls="--")
+ax.text(pd.Timestamp(ULTIMO_ANIO, 12, 31), ax.get_ylim()[0], "fin de los datos de lluvia\ny temperatura ", fontsize=7, va="bottom", ha="right")
 ax.set_ylabel("ONI (°C)"); ax.set_xlim(o.index.min(), o.index.max())
 ax.legend(handles=[Line2D([0], [0], color=COLOR_FASE[f], lw=6) for f in ("El Niño", "La Niña")], labels=["Año ENSO El Niño", "Año ENSO La Niña"], loc="lower left", fontsize=8, frameon=False)
 fig.tight_layout(); plt.show()
+
+# --- eventos posteriores a los datos climáticos (solo ONI) ---
+recientes = fase_por_anio_enso(oni, fase_oni, ULTIMO_ANIO, o.index.max().year - 1)
+ultimo = oni.index[-1]; fase_actual = fase_oni.iloc[-1]
+racha = int((fase_oni[::-1] == fase_actual).cumprod().sum())
+nombres_tri = {1: "DJF", 2: "JFM", 3: "FMA", 4: "MAM", 5: "AMJ", 6: "MJJ", 7: "JJA", 8: "JAS", 9: "ASO", 10: "SON", 11: "OND", 12: "NDJ"}
+display(Markdown(
+    f"**Años ENSO posteriores a los datos de lluvia (solo ONI, sin análisis climático):** "
+    + ", ".join(f"{y}–{str(y+1)[-2:]}: {f['fase']} (DJF {f['oni_djf']:+.2f} °C)" for y, f in recientes.iterrows())
+    + f". Último trimestre publicado: {nombres_tri[ultimo.month]} {ultimo.year} con ONI {oni.iloc[-1]:+.2f} °C; clasificado como **{fase_actual}**, con {racha} trimestres consecutivos en esa fase "
+    + "(el año ENSO en curso, que empezó en julio de 2026, aún no tiene su DJF y no se clasifica)."))
 
 tabla = anios.assign(periodo=[f"{y}–{str(y+1)[-2:]}" for y in anios.index]).groupby("fase")["periodo"].apply(lambda s: ", ".join(s)).reindex(FASES)
 for f in FASES:
@@ -617,7 +698,89 @@ display(sens.round(2))
 ''')
 
 md(r'''
-### 4.9 Interpretación para la gestión del riesgo
+### 4.9 ¿Es estable la señal del ENSO? Análisis de ondículas
+
+El escalograma muestra la potencia de la anomalía mensual de lluvia del departamento por periodo (eje vertical, de 6 meses a 16 años) y por fecha. Los contornos blancos encierran lo que supera el percentil 95 del ruido rojo; la zona rayada es el cono de influencia, donde no hay que interpretar. A la derecha, el espectro global (promedio temporal) con su umbral. Las líneas horizontales marcan la banda de 2 a 7 años.
+''')
+
+code(r'''
+rng_w = np.random.default_rng(SEMILLA)
+anom_mensual = anomalias_mensuales(mensual[["ppt", "tmean"]])[0]["ppt"]       # mm por mes, sin ciclo anual
+w_ppt = analisis_wavelet(anom_mensual, rng_w)
+w_oni = analisis_wavelet(oni.loc[f"{PRIMER_ANIO}-01":f"{ULTIMO_ANIO}-12"], rng_w)
+assert len(oni.loc[f"{PRIMER_ANIO}-01":f"{ULTIMO_ANIO}-12"]) == len(mensual), "El ONI y la serie de lluvia no tienen el mismo número de meses"
+
+tt = (mensual.index.year + (mensual.index.month - 1) / 12).to_numpy()
+per_a = PERIODOS / 12
+
+def figura_wavelet(w, titulo, etiqueta):
+    fig = plt.figure(figsize=(11, 4.8))
+    gs = fig.add_gridspec(1, 2, width_ratios=[4, 1], wspace=0.04)
+    ax, axg = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
+    im = ax.pcolormesh(tt, per_a, w["P"], cmap="viridis", shading="auto")
+    pos = np.arange(len(tt))[None, :]
+    fuera = (pos >= w["coi"][:, None]) & (pos < len(tt) - w["coi"][:, None])
+    ax.contour(tt, per_a, np.where(fuera, w["P"] / w["umbral"][:, None], 0.0), levels=[1], colors="w", linewidths=1.3)   # solo fuera del cono
+    coi = w["coi"] / 12
+    ax.fill_betweenx(per_a, tt[0], tt[0] + coi, facecolor="none", edgecolor="w", hatch="//", lw=0)
+    ax.fill_betweenx(per_a, tt[-1] - coi, tt[-1], facecolor="none", edgecolor="w", hatch="//", lw=0)
+    for b in BANDA_ENSO: ax.axhline(b, color="w", ls=":", lw=0.8)
+    ax.set_yscale("log", base=2); ax.set_ylim(per_a.max(), per_a.min()); ax.set_xlim(tt[0], tt[-1])
+    ax.set_yticks([0.5, 1, 2, 4, 8, 16]); ax.get_yaxis().set_major_formatter(mpl.ticker.ScalarFormatter()); ax.minorticks_off()
+    ax.set_xlabel("Año"); ax.set_ylabel("Periodo (años)"); ax.set_title(titulo, fontsize=10); ax.grid(False)
+    cb = fig.colorbar(im, ax=ax, orientation="horizontal", pad=0.18, shrink=0.5); cb.set_label(etiqueta)
+    axg.plot(w["global"], per_a, color="k", label="Espectro global")
+    axg.plot(w["umbral_glob"], per_a, color=ROJO, ls="--", label="Umbral 95 % (ruido rojo)")
+    axg.set_yscale("log", base=2); axg.set_ylim(per_a.max(), per_a.min()); axg.set_yticks([]); axg.minorticks_off()
+    axg.set_xlabel("Potencia media"); axg.legend(fontsize=7, loc="lower right", frameon=False)
+    return fig
+
+figura_wavelet(w_ppt, f"Anomalía mensual de lluvia en {DEPARTAMENTO}", "Potencia (varianza estandarizada)"); plt.show()
+figura_wavelet(w_oni, "ONI (referencia del Pacífico)", "Potencia (varianza estandarizada)"); plt.show()
+''')
+
+md(r'''
+La segunda figura repite el análisis con el ONI. Si el ENSO controla la variabilidad interanual de la lluvia, la potencia en la banda de 2 a 7 años de ambas series debería aumentar y disminuir en las mismas épocas. La comparación es **descriptiva**: son series autocorrelacionadas y un coeficiente de correlación entre ellas no tiene valor p confiable.
+''')
+
+code(r'''
+fig, ax = plt.subplots(figsize=(10, 3.4))
+b_p, b_o = w_ppt["banda_valida"] / w_ppt["banda_valida"].mean(), w_oni["banda_valida"] / w_oni["banda_valida"].mean()
+ax.plot(tt, b_p.to_numpy(), color=AZUL, label=f"Lluvia en {DEPARTAMENTO}"); ax.plot(tt, b_o.to_numpy(), color=ROJO, label="ONI")
+ax.axhline(1, color="k", lw=0.6); ax.set_xlim(tt[0], tt[-1]); ax.set_xlabel("Año")
+ax.set_ylabel(f"Potencia {BANDA_ENSO[0]:.0f}–{BANDA_ENSO[1]:.0f} años\n(relativa a su media;\nsolo fuera del cono)"); ax.legend(frameon=False, fontsize=8)
+fig.tight_layout(); plt.show()
+
+# ---------------- lectura automática ----------------
+def rangos_significativos(w):
+    sig = (w["global"] > w["umbral_glob"]) & (per_a <= 8); r, ini = [], None   # más allá de ~8 años casi todo cae en el cono de influencia
+    for i, v in enumerate(sig):
+        if v and ini is None: ini = i
+        if (not v or i == len(sig) - 1) and ini is not None:
+            fin = i if v else i - 1; r.append((per_a[ini], per_a[fin])); ini = None
+    return r
+sig_p = rangos_significativos(w_ppt)
+rango = (per_a >= 1) & (per_a <= 8)       # los periodos de menos de un año se dominan por el ruido mensual
+pico = per_a[rango][np.argmax(w_ppt["global"][rango])]
+fuera = np.arange(len(mensual))[None, :] >= w_ppt["coi"][:, None]
+fuera &= np.arange(len(mensual))[None, :] < len(mensual) - w_ppt["coi"][:, None]
+celdas = w_ppt["en_banda"][:, None] & fuera
+frac_sig = ((w_ppt["P"] > w_ppt["umbral"][:, None]) & celdas).sum() / celdas.sum()
+bv = w_ppt["banda_valida"].dropna()
+por_decada = bv.groupby((bv.index.year // 10) * 10).agg(["mean", "size"]).query("size >= 60")["mean"]   # décadas con al menos 5 años válidos
+ok = b_p.notna() & b_o.notna()
+r_banda = np.corrcoef(b_p[ok], b_o[ok])[0, 1]
+texto_sig = "; ".join(f"{fmt(a,1)} a {fmt(b,1)} años" for a, b in sig_p) if sig_p else "ninguno"
+display(Markdown(
+    f"**Lectura automática.** Periodo de mayor potencia global en la lluvia de {DEPARTAMENTO} entre 1 y 8 años: **{fmt(pico,1)} años**. Periodos de hasta 8 años cuyo espectro global supera el ruido rojo (95 %): {texto_sig}. "
+    f"Dentro de la banda de {BANDA_ENSO[0]:.0f} a {BANDA_ENSO[1]:.0f} años y fuera del cono de influencia, el **{fmt(100*frac_sig)} %** de los puntos del escalograma supera el umbral puntual "
+    f"(si solo hubiera ruido rojo, se esperaría cerca de 5 %, aunque los puntos vecinos no son independientes). "
+    f"Entre las décadas con datos válidos, la de más potencia en esa banda fue la de {por_decada.idxmax()} y la de menos, la de {por_decada.idxmin()}, con {fmt(por_decada.max()/por_decada.min(),1)} veces más potencia en la primera. "
+    f"Correlación entre la potencia en la banda de la lluvia y la del ONI: {fmt(r_banda,2)} (descriptiva)."))
+''')
+
+md(r'''
+### 4.10 Interpretación para la gestión del riesgo
 
 Las lecturas automáticas de arriba cambian con el departamento y con los datos; las siguientes son válidas como guía de lectura para cualquier caso.
 
@@ -626,6 +789,7 @@ Las lecturas automáticas de arriba cambian con el departamento y con los datos;
 - **Intervalos antes que medias.** Una media de fase sin su intervalo de confianza induce a error: con 20 años por fase, el intervalo suele ser tan ancho como la señal. Usar la señal ENSO como pronóstico solo tiene sentido dentro de ese margen.
 - **La temperatura sube independientemente del ENSO.** La tendencia (4.4) se suma a la fase del año: un año El Niño de hoy es más cálido que uno de 1960 aunque tengan la misma anomalía.
 - **Con los parámetros por defecto (Valle del Cauca), la lectura es esta** (cambia si cambia el departamento). En 19 de 20 años de El Niño la precipitación anual quedó por debajo de la media, en promedio 11,5 % menos, con 0,35 °C de exceso sobre la tendencia; en La Niña, solo 2 de 20 años estuvieron por debajo, con 15 % más de lluvia y 0,42 °C menos. Los neutrales se parecen a la media. El efecto se concentra de diciembre a marzo, la temporada seca principal, de modo que un El Niño profundiza el déficit justo cuando el agua es más escasa y calienta el ambiente; La Niña refuerza la temporada lluviosa de fin de año y de comienzo del siguiente (sección 4.6). Con año calendario las diferencias se atenúan a la mitad, porque el calendario parte cada evento en dos (4.8).
+- **La señal del ENSO no es estacionaria (caso por defecto).** El espectro global de la lluvia del Valle supera el ruido rojo en periodos de 2 a 4 años, y la potencia en la banda de 2 a 7 años sigue al ONI en los años 1970 y 1980. Después se separan: la potencia del ONI alcanza su máximo en 1997–98, pero la de la lluvia llega a su máximo hacia 2008–2010, con una potencia del océano modesta. Por eso la media de 64 años de la sección 4.5 resume bien la relación promedio, pero no sirve para anticipar cuánto responderá un evento concreto: la correlación descriptiva entre las dos series de potencia es baja (0,19).
 - **Cada departamento necesita su propia lectura.** El orden de magnitud y hasta el signo de la respuesta cambian entre el Caribe, la región andina y el Pacífico {cite:p}`poveda2001seasonality`.
 ''')
 
@@ -639,6 +803,7 @@ md(r'''
 - **El ciclo diurno no se ve.** Un valor mensual no dice nada de las lluvias intensas de pocas horas que causan crecientes súbitas ni de las olas de calor de pocos días; para esas amenazas se necesitan datos diarios u horarios.
 - **Pocas realizaciones del ENSO.** Hay unas 20 por fase. Los intervalos reflejan solo el muestreo de esos años, no las diferencias entre eventos: no todos los El Niño son iguales (el del Pacífico central no produce la misma respuesta que el del Pacífico oriental). Tampoco se separó la intensidad de los eventos.
 - **Otras fuentes de variabilidad no se controlan:** el Atlántico tropical, la Oscilación Madden–Julian, la variabilidad decenal del Pacífico y las erupciones volcánicas se mezclan con la fase ENSO.
+- **Ondículas con una serie corta.** Con 64 años, los periodos largos (más de unos 8 años) quedan casi siempre dentro del cono de influencia, y el umbral de ruido rojo supone un proceso AR(1), que puede subestimar la memoria de la serie. El escalograma de la lluvia se calculó con la anomalía mensual de la media departamental, que mezcla regiones con respuestas distintas. Los parámetros de la ondícula (ancho de banda 1,5; frecuencia central 1,0) se tomaron del cuaderno de referencia y no se optimizaron.
 - **El año ENSO es una elección.** La sección 4.8 muestra cuánto cambia la respuesta con el año calendario. La definición por DJF no distingue eventos que empiezan o terminan tarde.
 - **La resolución espacial de las anomalías es menor que la de la malla.** TerraClimate hereda las anomalías de conjuntos de resolución más gruesa, así que los mapas de la sección 4.7 muestran casi un solo valor para todo el departamento (en el caso por defecto, la respuesta es casi uniforme a pesar del contraste costa–cordillera de la normal).
 - **El límite departamental es aproximado** (geoBoundaries, 2017, geometría simplificada) y la máscara por centro de celda excluye franjas de hasta 2 km en los bordes.
