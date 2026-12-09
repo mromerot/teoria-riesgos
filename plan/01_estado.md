@@ -194,7 +194,7 @@ Resumen de todo lo abierto al cierre de la sesión. Estado: todo lo hecho está 
 3. **Metadatos APA:** las entradas sin DOI en «Bibliografía recomendada» no tienen autores; completarlos a mano o con OpenAlex.
 4. **Claves del bib:** hay claves poco legibles (por ejemplo `departamento2023analysis`, `facultad2021flood`, `universidad2020modelacion`) porque Crossref devolvió la afiliación como autor; renombrarlas.
 
-### C. RAG-GRD (`../RAG-GRD`)
+### C. RAG-GRD (`../../RAG-GRD`)
 1. Indexar los PDFs nuevos cada vez que se agreguen (`python3 -m ragrd indexar`); los 454 sin copia siguen fuera.
 2. Consultas bilingües: el acierto@5 cae a 64–69 % en las tandas con documentos en inglés; valorar traducción automática de la consulta con `consultas/sinonimos.yml` o embeddings.
 3. Un archivo (`Cadena - 2022 … Galeras volcano.pdf`) es una página HTML guardada como `.pdf`: conseguir el PDF real por vía institucional.

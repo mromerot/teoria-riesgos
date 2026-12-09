@@ -2,7 +2,7 @@
 import csv, json, os, re, urllib.request, urllib.parse, time
 from concurrent.futures import ThreadPoolExecutor
 B = os.path.join(os.path.dirname(__file__), "..", "..")
-DEST = "/Users/mauricio/Documents/Data-science-local/ciudades/NUEVO-CONOCIMIENTO-GRD-2020-2026/_descargados_acceso_abierto"
+DEST = "/Users/mauricio/Documents/Data-science-local/1-MR-HUB/sistema-EVA-ciudades/_referencia/NUEVO-CONOCIMIENTO-GRD-2020-2026/_descargados_acceso_abierto"
 os.makedirs(DEST, exist_ok=True)
 rows = list(csv.DictReader(open(f"{B}/fuentes/vig/nuevo.csv")))
 emp = json.load(open(f"{B}/fuentes/vig/emparejado.json"))

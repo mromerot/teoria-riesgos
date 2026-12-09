@@ -1,7 +1,7 @@
 """Empareja los PDFs de la carpeta con las filas de la hoja (por DOI en el texto o por título). Escribe fuentes/vig/emparejado.json"""
 import csv, json, os, re, subprocess, glob, unicodedata
 B = os.path.join(os.path.dirname(__file__), "..", "..")
-D = "/Users/mauricio/Documents/Data-science-local/ciudades/NUEVO-CONOCIMIENTO-GRD-2020-2026"
+D = "/Users/mauricio/Documents/Data-science-local/1-MR-HUB/sistema-EVA-ciudades/_referencia/NUEVO-CONOCIMIENTO-GRD-2020-2026"
 rows = list(csv.DictReader(open(f"{B}/fuentes/vig/nuevo.csv")))
 def norm(s): return re.sub(r"[^a-z0-9 ]", " ", unicodedata.normalize("NFKD", s.lower()).encode("ascii", "ignore").decode())
 def toks(s): return set(w for w in norm(s).split() if len(w) > 3)

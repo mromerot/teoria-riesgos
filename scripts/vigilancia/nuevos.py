@@ -1,5 +1,5 @@
 import csv,sys,glob,re,subprocess,os
-D="/Users/mauricio/Documents/Data-science-local/ciudades/NUEVO-CONOCIMIENTO-GRD-2020-2026/"
+D="/Users/mauricio/Documents/Data-science-local/1-MR-HUB/sistema-EVA-ciudades/_referencia/NUEVO-CONOCIMIENTO-GRD-2020-2026/"
 rows=list(csv.DictReader(open("fuentes/vig/disp.csv"))); bib=open("references.bib").read().lower()
 cats=sys.argv[2:]; n=int(sys.argv[1])
 files=glob.glob(D+"*.pdf")

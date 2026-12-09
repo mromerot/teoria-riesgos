@@ -1,5 +1,5 @@
 import sys,json,subprocess,re,csv
-D="/Users/mauricio/Documents/Data-science-local/ciudades/NUEVO-CONOCIMIENTO-GRD-2020-2026/"
+D="/Users/mauricio/Documents/Data-science-local/1-MR-HUB/sistema-EVA-ciudades/_referencia/NUEVO-CONOCIMIENTO-GRD-2020-2026/"
 S="/private/tmp/claude-501/-Users-mauricio/eea59470-bcaa-4751-b017-ddabaaa4cd33/scratchpad/vig/por_amenaza.json"
 por=json.load(open(S)); rows={r["ID"]:r for r in csv.DictReader(open("fuentes/vig/nuevo.csv"))}
 n=int(sys.argv[1]) if sys.argv[1].isdigit() else 1100
