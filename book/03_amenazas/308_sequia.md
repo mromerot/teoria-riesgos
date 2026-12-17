@@ -62,6 +62,10 @@ Los índices describen anomalías meteorológicas e hidrológicas, pero no hay c
 
 En ecosistemas cercanos al ecuador hay periodos muy cálidos con poca lluvia, donde un índice que use solo precipitación, como el SPI, puede no ser suficiente. Un estudio colombiano ajusta el SPI para evaluar la sequía por esa razón {cite:p}`cerpareyes2022adjustment`. Otro caracteriza eventos de sequía integral del Valle del Cauca durante la fase cálida de ENSO con un índice sintetizado de temperatura superficial, vegetación y precipitación, validado con el SPI de tres meses en 78 estaciones, con correlaciones de 0,55 a 0,71 {cite:p}`ojedaflechas2020characterization`.
 
+### Ejemplo aplicado: SPI y SPEI en Montería
+
+El cuaderno [](320_sequia_monteria.ipynb) calcula el SPI {cite:p}`mckee1993spi` y el SPEI {cite:p}`vicenteserrano2010spei` de Montería con la biblioteca abierta `climate-indices` {cite:p}`adams2026climateindices`, a partir de CHIRPS {cite:p}`funk2015chirps` y de TerraClimate {cite:p}`abatzoglou2018terraclimate`. Es un piloto. Su hallazgo principal es de método: las dos fuentes de lluvia coinciden en la gran sequía de 2014–2016, pero acuerdan en menos de un tercio de los meses de sequía. Por eso un índice calculado con datos en malla debe contrastarse con estaciones antes de usarse como amenaza. También muestra que el SPEI agrava la sequía de 2019–2021 frente al SPI y que hay una sequía en curso en 2026, durante El Niño.
+
 ### Enfoque probabilista
 
 El Atlas lo describe así {cite:p}`ungrd2019atlas`:

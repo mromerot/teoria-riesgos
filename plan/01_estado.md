@@ -1,6 +1,6 @@
 # Estado del proyecto «Teoría y métodos de análisis de riesgos»
 
-Última actualización: 2026-11-02.
+Última actualización: 2026-12-16.
 **Regla:** al cerrar una rebanada, actualizar nivel, fecha y pendientes aquí. El plan está en `plan/00_plan.md`.
 
 ## Fases
@@ -62,6 +62,7 @@ Ninguno ha llegado a L2 (verificado) ni a L3 (validado con una ciudad).
 | 313 Análisis multiamenaza | Inventados | Ejecutado, con salidas guardadas |
 | 314 Riesgos en cascada | Inventados | Ejecutado, con salidas guardadas |
 | 315 Trayectorias de ciclones | Reales (IBTrACS) | Ejecutado; descarga de 58 MB en caché local |
+| 320 Sequía en Montería: SPI y SPEI (piloto) | Reales (CHIRPS por el IRI, TerraClimate por el Planetary Computer, ONI) | Ejecutado el 2026-12-16 con `climate-indices` 3.4.0; entorno `../_envs/sequia` (uv, Python 3.12); interpretación por revisar, sin validar contra estaciones IDEAM |
 | CRC001 Riesgo por olas de calor en Montería (externo, `scr-ungrd`) | Reales (IDEAM, NEX-GDDP-CMIP6, Landsat 8 y 9, WorldCover, WorldPop, OpenStreetMap) | Reescrito el 2026-11-15 con datos reales (reemplaza el análisis sintético anterior y al caso de Cartagena); se cita desde el capítulo 309, no se copia al libro |
 
 ## Cobertura de las fuentes de referencia
@@ -103,6 +104,7 @@ Ver la tabla de la sección 3 de `plan/00_plan.md`. Resumen de lo que falta: el 
 |---|---|---|
 | 2026-11-01 | Andamiaje, partes 1 a 3 y 4, despliegue | F0 |
 | 2026-11-02 | HIPs: capítulo 1.6, subsección «Definición según los HIPs» en los 12 capítulos de amenaza, índice `fuentes/hips_281.csv`, plantilla con códigos HIP | Hecho |
+| 2026-12-16 | Sequía: cuaderno piloto 320 (SPI y SPEI de Montería con `climate-indices`; fuente `scripts/cuadernos/nb320.py`), anidado bajo el capítulo 308, con subsección «Ejemplo aplicado» y 4 referencias nuevas (CHIRPS, McKee 1993, Vicente-Serrano 2010, climate-indices) | Hecho. Hallazgos: CHIRPS y TerraClimate acuerdan en menos de un tercio de los meses de sequía; el SPEI agrava 2019–2021; sequía en curso en 2026 con El Niño fuerte. Pendiente: contrastar con estaciones IDEAM (Los Garzones), extender el SPEI después de 2021 (ERA5-Land o Hargreaves con CHIRTS), recalcular cuando CHIRPS cierre 2026 |
 | 2026-11-21 | Recursos → «Línea base»: cuaderno `clima_departamental.ipynb` (TerraClimate, ONI, geoBoundaries, catálogo IDEAM; fuente `scripts/cuadernos/nbLB01.py`, entorno `_envs/linea-base`) | Hecho; interpretación por revisar, sin validar contra estaciones |
 | 2026-11-02 | Parte 5, glosario, 1.2 a 1.5, plantilla y skill, cuadernos 313 a 315, figura de ciclones, diseño, vendavales | F0 cerrada; plan escrito |
 

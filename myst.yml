@@ -45,6 +45,9 @@ project:
             - file: book/03_amenazas/305_inundacion.md
             - file: book/03_amenazas/316_avenidas_torrenciales.md
             - file: book/03_amenazas/308_sequia.md
+              children:
+                - file: book/03_amenazas/320_sequia_monteria.ipynb
+                  title: SPI y SPEI en Montería (piloto)
             - file: book/03_amenazas/309_calor.md
             - file: book/03_amenazas/311_ciclones.md
               children:
