@@ -240,3 +240,12 @@ Resumen de todo lo abierto al cierre de la sesión. Estado: todo lo hecho está 
 - Ampliados: 1.2, 1.3, 2.1, 2.3, 305, 306, 308, 4.3, 5.2 y 5.3. Detalle y lo que falta en `plan/02_brechas_climaticas.md`.
 - **Interfaz (R4):** cambian la lista de verificación, el contrato de salida (`sensibilidad.csv`, `valor_expuesto_usd` opcional), el validador (pruebas de cordura) y la clave `salud` de `nueva_ciudad.py`. Las ciudades ya creadas conservan su copia anterior.
 - Revisión humana pendiente: interpretación del cuaderno 321, capítulo de salud y procedimiento de interrupción de servicios.
+
+## Rebanada R5: lo aprendido en Sincelejo vuelve al libro (2026-12-29)
+
+- Se aplicaron las 17 lecciones de `sincelejo/resultados/retroalimentacion.md`: capítulos 2.4, 304, 308, 312, 322, 4.4 y 5.2.
+- Indicadores de servicio nuevos (308): robustez, recuperación en horas y punto débil. Los dos primeros se adaptan de Muñoz Pinzón et al. (2026, IDRiM Journal), leído completo salvo las ecuaciones del anexo, que se leyó solo en texto. Reservas anotadas: la tabla 2 es incoherente, y anuncia 20 escenarios pero el artículo describe 15.
+- Contrato: `tipo_analisis` (`perdidas` o `indicadores`), estado `no_aplica` y tabla `servicio.csv`. Los proyectos sin `tipo_analisis` (Cali) siguen funcionando, con un aviso.
+- `nueva_ciudad.py --completar` agrega los archivos de gestión que faltan en un proyecto existente.
+- Pendiente: revisión humana del capítulo de salud; probar los indicadores con el registro de un operador y en una ciudad con embalses (Bogotá).
+- Publicado el 2026-12-29, antes que Sincelejo.

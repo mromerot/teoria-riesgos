@@ -8,7 +8,7 @@ title: Salud y clima
 El clima también causa pérdidas que no son daños a edificios: enfermedades, muertes y servicios de salud interrumpidos. Este capítulo adapta el molde de siete puntos ([](_molde.md)) a esos impactos. Desarrolla el **dengue** y remite el calor a [](309_calor.md).
 
 ```{important}
-**Cobertura de fuentes.** El método viene de la Organización Mundial de la Salud (OMS); la evidencia regional, del IPCC; la colombiana, de dos estudios nacionales de dengue. El capítulo es **provisional**: no se ha probado en una ciudad, y no reemplaza a la vigilancia epidemiológica ni al criterio de las autoridades de salud.
+**Cobertura de fuentes.** El método viene de la Organización Mundial de la Salud (OMS); la evidencia regional, del IPCC; la colombiana, de dos estudios nacionales de dengue. El capítulo es **provisional**: solo se ha probado en Sincelejo, y no reemplaza a la vigilancia epidemiológica ni al criterio de las autoridades de salud.
 ```
 
 ## 1. Fenómeno
@@ -77,13 +77,22 @@ La OMS propone una evaluación de vulnerabilidad y adaptación en seis pasos {ci
 
 ### Un análisis mínimo para una ciudad
 
-Es criterio de método de este libro:
+Es criterio de método de este libro. Se probó en Sincelejo en diciembre de 2026 y se corrigió con lo aprendido.
 
-1. Serie semanal o mensual de casos de la ciudad, de al menos diez años, y su canal endémico.
-2. Temperatura, lluvia y ONI del mismo periodo.
-3. Correlación con rezagos. En Colombia, los rezagos de lluvia y temperatura con los casos son de meses y cambian por región {cite:p}`munoz2021dengue`: se calculan, no se copian.
-4. Probabilidad de superar el canal endémico en meses de El Niño, neutros y de La Niña.
-5. Sensibilidad: quitar el año de mayor brote y repetir.
+1. **Serie.** Casos por semana, de al menos diez años, por municipio de **ocurrencia**. Mostrar al lado los totales por residencia y por notificación: una ciudad que atiende a sus vecinos notifica muchos más casos de los que ocurren en ella.
+2. **Contraste.** Comparar un corte de la serie con una cifra que haya publicado la autoridad de salud, antes de seguir.
+3. **Clima.** Temperatura, lluvia y ONI del mismo periodo.
+4. **Canal endémico.** Por defecto, el percentil 75 del mismo mes en los **demás** años, sin el que se evalúa. Es un criterio retrospectivo para analizar, no el canal oficial con el que se declara un brote.
+5. **Correlación con rezagos**, después de restar el promedio de cada mes. En Colombia, los rezagos de lluvia y temperatura con los casos son de meses y cambian por región {cite:p}`munoz2021dengue`: se calculan, no se copian.
+6. **Exceso por fase.** Proporción de meses sobre el canal en El Niño, neutros y La Niña.
+7. **Significancia.** Los meses de un brote no son independientes. Usar una prueba que conserve esa inercia, como desplazar una serie frente a la otra, y decir **cuántos brotes** hay además de cuántos meses.
+8. **Sensibilidad.** Quitar por turnos **cada** año de brote, no solo el mayor, y cambiar el rezago.
+
+**Si no aparece relación.** Se informa como «no se detecta con estos datos», que no es lo mismo que «no existe». Un solo municipio rara vez reúne brotes suficientes, y los estudios nacionales promedian cientos. Un resultado nulo también decide: impide anunciar un brote solo porque llegó El Niño.
+
+```{note}
+**Observación propia ([Sincelejo, 2007–2025](https://mromerot.github.io/sincelejo/book/analisis/dengue/f-clima)).** En 228 meses hubo solo cinco años de brote, repartidos entre El Niño, La Niña y meses neutros. Ninguna de las 39 combinaciones de variable y rezago resultó distinguible del azar. En 2022, la serie por notificación tenía 3458 casos, y por ocurrencia, 1812.
+```
 
 El resultado es un **riesgo relativo**, no una pérdida en dinero. No se suma a la PAE de otras amenazas ([](../05_sintesis/51_sintesis_multiamenaza.md)).
 
@@ -99,7 +108,7 @@ Las proyecciones de temperatura son más confiables que las de lluvia ([](../02_
 
 | Fuente | Qué ofrece | Límite |
 |---|---|---|
-| SIVIGILA (Instituto Nacional de Salud) | Casos notificados por municipio y semana | Vigilancia pasiva: subregistro, y más confirmación en años de brote {cite:p}`gutierrez2026dengue` |
+| SIVIGILA (Instituto Nacional de Salud) {cite:p}`ins2026sivigila` | Microdatos abiertos por año y evento (210 dengue, 220 dengue grave), en archivos `Datos_<año>_<código>.xlsx`. Se conservan **solo conteos** por municipio y semana | Vigilancia pasiva: subregistro, y más confirmación en años de brote {cite:p}`gutierrez2026dengue` |
 | IDEAM | Temperatura y lluvia por estación | Vacíos y pocas estaciones urbanas |
 | NOAA, índice ONI {cite:p}`noaa2026oni` | Fase de El Niño y La Niña | Escala del Pacífico, no local |
 | Secretaría de salud municipal | Casos por barrio, índices de infestación | Por convenio; solo agregados |
@@ -122,7 +131,8 @@ Para el calor, el Plan Decenal de Salud Pública 2022–2031 pide que los territ
 
 ## Pendiente
 
-- Probar el análisis mínimo con Leticia o Sincelejo.
+- Repetir el análisis mínimo en una ciudad andina, donde los estudios nacionales ubican la señal más fuerte.
+- Definir el canal con el protocolo oficial del INS y comparar.
 - Verificar en la fuente primaria la cifra de casos adicionales que cita el IPCC (Colón-González et al., 2018).
 - Desarrollar la malaria, la leptospirosis y las enfermedades de origen hídrico.
 - Conseguir una función de mortalidad por calor estimada para ciudades de Colombia.

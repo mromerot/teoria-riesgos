@@ -7,6 +7,8 @@ Uso:
   python scripts/nueva_ciudad.py --listar     # muestra las amenazas disponibles
 
 No sobrescribe: si el destino existe y no está vacío, se detiene.
+Con --completar agrega a un proyecto existente solo los archivos de gestión que le faltan
+(CLAUDE.md, plan/, config/, resultados/ y scripts/); nunca toca su libro ni sus archivos.
 """
 import argparse
 import datetime
@@ -18,6 +20,7 @@ from string import Template
 
 RAIZ = Path(__file__).resolve().parent.parent
 PLANTILLA = RAIZ / "plantilla"
+GESTION = {"CLAUDE.md", "plan", "config", "resultados", "scripts"}   # lo único que agrega --completar
 
 # clave -> (título, capítulo teórico, estado del respaldo en el libro, códigos HIP de UNDRR-ISC)
 AMENAZAS = {
@@ -61,6 +64,7 @@ def main() -> int:
     p.add_argument("--amenazas", default="", help="claves separadas por coma; vacío = todas, marcadas por revisar")
     p.add_argument("--autor", default="Mauricio Romero")
     p.add_argument("--github", default="")
+    p.add_argument("--completar", action="store_true", help="agrega a un proyecto existente lo que le falta, sin sobrescribir")
     p.add_argument("--listar", action="store_true")
     a = p.parse_args()
 
@@ -79,8 +83,12 @@ def main() -> int:
     aplican = list(AMENAZAS) if todas else elegidas
 
     destino = Path(a.destino).expanduser().resolve()
-    if destino.exists() and any(destino.iterdir()):
-        print(f"El destino {destino} existe y no está vacío. No se sobrescribe.", file=sys.stderr)
+    ocupado = destino.exists() and any(destino.iterdir())
+    if a.completar and not ocupado:
+        print(f"{destino} no existe o está vacío: créalo sin --completar.", file=sys.stderr)
+        return 1
+    if ocupado and not a.completar:
+        print(f"El destino {destino} existe y no está vacío. No se sobrescribe. Usa --completar para agregar lo que falta.", file=sys.stderr)
         return 1
 
     estado_aplica = "por_revisar" if todas else "si"
@@ -104,6 +112,24 @@ def main() -> int:
         linea_github=(f"  github: {a.github}" if a.github else "  # github: https://github.com/USUARIO/REPO"), fecha=datetime.date.today().isoformat(),
         bloque_amenazas=bloque, tabla_amenazas=tabla, pasos_amenazas=pasos, lista_amenazas=lista,
     )
+
+    if a.completar:
+        nuevos, omitidos = [], []
+        for f in sorted(PLANTILLA.rglob("*.tpl")):
+            rel = f.relative_to(PLANTILLA)
+            if rel.parts[0].removesuffix(".tpl") not in GESTION:
+                continue
+            sal = destino / rel.parent / rel.name[:-4]
+            if sal.exists():
+                omitidos.append(sal.relative_to(destino))
+                continue
+            sal.parent.mkdir(parents=True, exist_ok=True)
+            sal.write_text(render(f, v), encoding="utf-8")
+            nuevos.append(sal.relative_to(destino))
+        print("Agregados:", *(nuevos or ["ninguno"]), sep="\n  ")
+        print("Ya existían, sin cambios:", *(omitidos or ["ninguno"]), sep="\n  ")
+        print("Siguiente paso: excluir plan/, config/, resultados/ y CLAUDE.md en myst.yml, y anotar en el plan lo ya hecho.")
+        return 0
 
     destino.mkdir(parents=True, exist_ok=True)
     for f in sorted(PLANTILLA.rglob("*.tpl")):

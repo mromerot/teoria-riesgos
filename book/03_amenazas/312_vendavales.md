@@ -144,7 +144,7 @@ Con datos de eventos reales se puede calcular el riesgo de dos maneras:
 
 No hay en las fuentes un conjunto de eventos estocásticos de vendavales, por lo que no se calcula la PAE de la forma de [](../02_metodologia/22_probabilista_pae.md). El tamaño pequeño de cada evento hace que el riesgo sea una **acumulación de muchos eventos locales** más que una pérdida grande en un solo evento. Esta lectura es criterio de método.
 
-Los vendavales se conectan con otras amenazas: la tormenta que los produce puede dejar lluvia intensa y crecidas súbitas ([](305_inundacion.md)), y el daño a la red eléctrica interrumpe servicios que dependen de ella ([](../01_conceptos/15_cascada_compuestos.md)).
+Los vendavales se conectan con otras amenazas: la tormenta que los produce puede dejar lluvia intensa y crecidas súbitas ([](305_inundacion.md)), y el daño a la red eléctrica interrumpe servicios que dependen de ella ([](../01_conceptos/15_cascada_compuestos.md)). El más directo es el agua: si la ciudad bombea, un vendaval puede cortar el acueducto sin tocarlo. Las horas sin servicio se estiman con los indicadores de [](308_sequia.md).
 
 ## 6. Clima
 

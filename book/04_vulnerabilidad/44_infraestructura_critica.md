@@ -39,15 +39,17 @@ Este procedimiento es criterio de método del libro. Es un tamizaje, no un model
 2. **Exposición.** Qué elementos caen en cada escenario de amenaza, incluidos los **accesos**: un hospital seco sin vía también deja de atender.
 3. **Umbral de falla.** Con qué intensidad deja de funcionar cada elemento. Puede ser menor que la que causa un daño costoso: una vía se cierra con poca agua.
 4. **Área de servicio.** Cuántas personas dependen de cada elemento. Si el operador no la entrega, se aproxima por cercanía y se declara.
-5. **Dependencias.** Qué necesita cada elemento para operar: el bombeo necesita energía; el hospital, agua, energía y acceso.
+5. **Dependencias.** Qué necesita cada elemento para operar: el bombeo necesita energía; el hospital, agua, energía y acceso. Buscar la **falla común**: el elemento que, al caer, apaga varios que parecían independientes.
 6. **Propagación.** Quitar los elementos que fallan y recorrer las dependencias. El cuaderno [](../03_amenazas/314_riesgos_cascada.ipynb) lo muestra con una red inventada.
-7. **Duración.** Estimar con el operador el tiempo de recuperación. El resultado se expresa en **personas-día sin servicio**.
+7. **Duración.** Estimar con el operador el tiempo de recuperación, que incluye reparar **y volver a arrancar**: un acueducto debe llenar tanques y presurizar redes después de que vuelve la energía. El resultado se expresa en **personas-día sin servicio**.
+
+8. **Punto débil.** Informar el peor resultado por zona junto al promedio. Los indicadores de robustez y recuperación del agua están en [](../03_amenazas/308_sequia.md).
 
 GlobalInfraRisk también propone medir en unidades distintas del dinero: capacidad de generación perdida, población afectada por la interrupción {cite:p}`globalinfrarisk`.
 
 | Sistema | Qué mirar primero en una ciudad (criterio de método) |
 |---|---|
-| Agua | Bocatoma, planta, bombeo y tanques; días de autonomía ([](../03_amenazas/308_sequia.md)) |
+| Agua | Bocatoma, planta, bombeo y tanques; energía de respaldo; horas de autonomía ([](../03_amenazas/308_sequia.md)) |
 | Energía | Subestaciones y respaldo de los servicios esenciales |
 | Transporte | Puentes y accesos únicos |
 | Salud | Hospitales, su acceso, agua y energía ([](../03_amenazas/322_salud_clima.md)) |

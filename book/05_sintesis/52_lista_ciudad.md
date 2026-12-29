@@ -33,6 +33,7 @@ Esta lista convierte el libro en un procedimiento de trabajo. Sigue el flujo pro
 - [ ] Vulnerabilidad física: función de daño por tipo de elemento y amenaza ([](../04_vulnerabilidad/42_funciones_dano.md)).
 - [ ] Vulnerabilidad social y capacidades ([](../04_vulnerabilidad/43_vulnerabilidad_social.md)).
 - [ ] Amenaza: mapas oficiales (SGC, IDEAM, autoridades locales) o modelación propia. Si se usa un proxy de tamizaje, contrastarlo con el mapa oficial donde exista y anotar qué cubre y qué no ([](../03_amenazas/305_inundacion.md)).
+- [ ] Sumar las tablas transcritas y compararlas con el total que declara la fuente.
 - [ ] Registrar para cada insumo la fuente, la fecha, la resolución y el nivel de respaldo: local, nacional o global.
 
 **Producto:** un catálogo de datos con niveles de respaldo.
@@ -42,6 +43,7 @@ Esta lista convierte el libro en un procedimiento de trabajo. Sigue el flujo pro
 - [ ] Por amenaza, calcular el riesgo actual con el método de su capítulo.
 - [ ] Para amenazas probabilistas, obtener la curva de excedencia, la PAE y la pérdida con periodos de retorno de referencia ([](../02_metodologia/22_probabilista_pae.md)).
 - [ ] Para el resto, calcular la exposición a clases o la zonificación relativa.
+- [ ] Para los servicios, calcular robustez, tiempo de recuperación y punto débil ([](../03_amenazas/308_sequia.md)).
 - [ ] Pasar las pruebas de cordura, contrastar con eventos observados y probar la sensibilidad ([](../02_metodologia/24_validacion_sensibilidad.md)).
 - [ ] Documentar las incertidumbres de cada resultado.
 
@@ -92,12 +94,16 @@ CLIMAAX separa dos tareas: el **monitoreo** de los riesgos, incluidos los menos 
 
 Cada repositorio de ciudad guarda sus resultados con la misma forma, para que se puedan auditar, repetir y comparar. La plantilla trae la especificación (`resultados/LEEME.md`), una tabla de parámetros (`resultados/parametros.csv`), los datos de la corrida (`config/corrida.yaml`) y un validador (`scripts/verificar_salida.py`).
 
-- **Parámetros con fuente.** Cada parámetro lleva valor, unidad, fuente, nivel (local, nacional, global o supuesto), fecha de verificación y estado (`verificado`, `por_verificar`, `por_defecto` o `supuesto`). Un parámetro `por_defecto` no se cita en la síntesis.
-- **Obligatorios.** Versión del libro, tipo de modelo de elevación y si hubo respaldo, fuente y completitud de las huellas, licencia de la fuente, población con fuente y año, fuente y rango del costo, curva de daño, origen de los escenarios, periodo de retorno mínimo y qué excluye la PAE.
+- **Parámetros con fuente.** Cada parámetro lleva valor, unidad, fuente, nivel (local, nacional, global o supuesto), fecha de verificación y estado (`verificado`, `por_verificar`, `por_defecto`, `supuesto` o `no_aplica`). Un parámetro `por_defecto` no se cita en la síntesis.
+- **Tipo de análisis.** `tipo_analisis` vale `perdidas` si la ciudad calcula daños en dinero, o `indicadores` si no. Así no hay que inventar costos ni huellas para cumplir el contrato. Lo que no corresponde se marca con el estado `no_aplica` y su razón.
+- **Obligatorios siempre.** Versión del libro, fecha y población con fuente y año.
+- **Obligatorios con pérdidas.** Tipo de modelo de elevación y si hubo respaldo, fuente y completitud de las huellas, licencia de la fuente, fuente y rango del costo, curva de daño, origen de los escenarios, periodo de retorno mínimo y qué excluye la PAE.
 - **Validador.** Da error si falta un parámetro o una fuente, y avisos si la completitud es menor a 80 % o mayor a 120 %, si se usó un modelo de elevación de respaldo o si una amenaza no está calibrada. También hace pruebas de cordura de las tablas: signos, monotonía de la curva, límites de población y valor expuesto, y coherencia de la PAE y de las medidas ([](../02_metodologia/24_validacion_sensibilidad.md)). Con `--estricto`, los parámetros por defecto también son error.
 - **Tablas por paso.** `resultados/03_datos/`, `04_linea_base/<amenaza>/`, `05_escenarios/` y `06_sintesis/`, con las columnas mínimas que fija el contrato. Las corridas anteriores se archivan en `resultados/archivo/`.
 
 Se probó con el piloto de inundación de Cali. Esa prueba cambió tres cosas del contrato: los parámetros de OpenStreetMap pasaron a ser de «huellas», porque la fuente puede ser el catastro; se añadieron la licencia de la fuente y la carpeta `data/restringido/`; y se añadió un parámetro para registrar el contraste con mapas oficiales.
+
+La segunda prueba fue Sincelejo, un análisis de agua y dengue sin pérdidas en dinero. De ahí salieron el tipo de análisis, el estado `no_aplica`, la tabla `servicio.csv` y la opción `--completar` del script `nueva_ciudad.py`, que agrega a un proyecto existente solo los archivos de gestión que le faltan, sin tocar su libro.
 
 ## Aviso sobre capítulos provisionales
 
@@ -107,5 +113,5 @@ Si la ciudad tiene erosión costera, erosión fluvial, calor o vendavales como a
 
 - Convertir esta lista en una plantilla de repositorio por ciudad y en un comando que la cree.
 - Contrastarla con los análisis ya hechos en SIDRo y Leticia para ajustar lo que falte.
-- Probar el contrato completo con una segunda ciudad (Sincelejo) y con un análisis que no sea de inundación.
+- Probar el contrato con una ciudad que combine pérdidas e indicadores.
 - Fijar la versión del libro (etiqueta y DOI) que los análisis de ciudad deben citar (R4).

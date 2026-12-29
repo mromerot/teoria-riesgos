@@ -31,16 +31,21 @@ Formato largo, una fila por parámetro, con estas columnas:
 | `fuente` | De dónde sale (documento, capa, «propio»). Sin fuente, no hay parámetro. |
 | `nivel` | `local`, `nacional`, `global` o `supuesto`. |
 | `fecha_verificacion` | Fecha ISO en que se comprobó la fuente; vacío si no se comprobó. |
-| `estado` | `verificado`, `por_verificar`, `por_defecto` o `supuesto`. |
+| `estado` | `verificado`, `por_verificar`, `por_defecto`, `supuesto` o `no_aplica`. |
 
 `por_defecto` significa que se dejó el valor de una herramienta o plantilla sin contrastarlo con la ciudad. No es un estado aceptable para una cifra que se cite en la síntesis.
 
+`no_aplica` significa que el parámetro no corresponde a este análisis: el valor queda vacío y la razón va en `fuente`.
+
 ### Parámetros obligatorios
+
+`version_libro`, `fecha_corrida`, `tipo_analisis` y los de población se exigen siempre. Los demás, solo con `tipo_analisis` = `perdidas`.
 
 | Clave | Por qué importa |
 |---|---|
 | `version_libro` | Etiqueta o DOI del libro de teoría usado (R4). |
 | `fecha_corrida` | Fecha ISO. |
+| `tipo_analisis` | `perdidas` si se calculan daños en dinero; `indicadores` si no (por ejemplo, continuidad del agua o dengue). |
 | `dem_fuente`, `dem_tipo`, `dem_resolucion_m` | `dem_tipo` es `superficie` o `terreno`: un modelo de superficie incluye techos y árboles y sesga la altura sobre el cauce. |
 | `dem_respaldo_usado` | `si` o `no`. Si el DEM principal falló y se usó otro, debe constar. |
 | `huellas_fuente` | De dónde salen las huellas de edificios (catastro, Overture, OSM u otra) y su capa. |
@@ -72,6 +77,7 @@ Todas son CSV con encabezado, sin datos personales: cuando haya duda, se agrega 
 | `04_linea_base/<amenaza>/escenarios.csv` | `rp`, `nivel_agua_m`, `edificios`, `poblacion`, `perdida_usd` |
 | `04_linea_base/<amenaza>/curva_excedencia.csv` | `rp`, `frecuencia_anual`, `perdida_usd` |
 | `04_linea_base/<amenaza>/pae.csv` | `pae_usd`, `pae_poblacion`, `metodo_integracion`, `cola` |
+| `04_linea_base/<amenaza>/servicio.csv` | `escenario`, `zona`, `cobertura` (0 a 1), `horas_sin_servicio`, `fuente`; robustez, recuperación y punto débil de un servicio (capítulo de sequía del libro) |
 | `06_sintesis/matriz.csv` | `amenaza`, `p90_puntaje`, `probabilidad`, `poblacion_expuesta_pct`, `servicio_critico`, `impacto`, `puntaje`, `calificacion` |
 | `06_sintesis/financiamiento.csv` | `capa`, `desde_rp`, `hasta_rp`, `pae_usd`, `instrumento`, `costo_usd`, `supuesto_costo` |
 | `06_sintesis/priorizacion.csv` | `riesgo`, `amenaza`, `severidad_actual`, `severidad_futura`, `urgencia`, `capacidad`, `tolerancia`, `confianza`, `prioridad`, `razon` |
@@ -82,7 +88,7 @@ La matriz guarda todos los valores intermedios, para poder reconstruir el cálcu
 
 ## Pruebas de cordura
 
-El validador revisa además las tablas de `04_linea_base/`, `05_escenarios/` y `medidas.csv`. Da **error** si hay pérdidas negativas, si la pérdida baja cuando sube el periodo de retorno, si la frecuencia no es 1/RP, si se supera la población total o el valor expuesto, o si hay beneficio-costo sin costo. Da **aviso** si todo es cero, si la PAE no cabe entre las cotas de su propia curva o si una medida aumenta la pérdida. Pasar estas pruebas no valida el resultado: falta contrastarlo con eventos observados y probar su sensibilidad (capítulo de validación del libro).
+El validador revisa además las tablas de `04_linea_base/`, `05_escenarios/` y `medidas.csv`. Da **error** si hay pérdidas negativas, si la pérdida baja cuando sube el periodo de retorno, si la frecuencia no es 1/RP, si se supera la población total o el valor expuesto, o si hay beneficio-costo sin costo. También si una cobertura de servicio sale de 0 a 1. Da **aviso** si todo es cero, si la PAE no cabe entre las cotas de su propia curva o si una medida aumenta la pérdida. Pasar estas pruebas no valida el resultado: falta contrastarlo con eventos observados y probar su sensibilidad (capítulo de validación del libro).
 
 ## Reglas
 

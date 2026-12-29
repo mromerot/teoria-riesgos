@@ -1,6 +1,7 @@
 parametro,valor,unidad,fuente,nivel,fecha_verificacion,estado
 version_libro,,,,,,por_verificar
 fecha_corrida,,,,,,por_verificar
+tipo_analisis,,,,,,por_verificar
 dem_fuente,,,,,,por_verificar
 dem_tipo,,,,,,por_verificar
 dem_resolucion_m,,,,,,por_verificar

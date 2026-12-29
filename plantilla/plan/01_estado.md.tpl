@@ -16,11 +16,13 @@ Creado: ${fecha}. Marcar `[x]`, poner fecha y notas al cerrar cada paso. Los pas
 - [ ] Funciones de daño por tipo de elemento y amenaza
 - [ ] Vulnerabilidad social y capacidades
 - [ ] Amenaza (mapas oficiales o modelación propia)
+- [ ] Tablas transcritas sumadas y comparadas con el total de su fuente
 - [ ] Catálogo `config/sources.yaml` con nivel de respaldo y fecha de verificación
 
 ## 4. Línea base
 ${pasos_amenazas}
 
+- [ ] Servicios (agua, energía): robustez, recuperación y punto débil, si aplica (`servicio.csv`)
 - [ ] Pruebas de cordura, contraste con eventos observados y sensibilidad (`resultados/06_sintesis/sensibilidad.csv`)
 
 ## 5. Escenarios

@@ -116,13 +116,60 @@ Para una ciudad, el impacto más directo de la sequía es el desabastecimiento. 
 
 El dato de la temporada de lluvia importa: el agua también falta cuando una creciente o un deslizamiento daña la bocatoma o la enturbia. **La seguridad hídrica es un riesgo multiamenaza** y no solo un tema de sequía.
 
-Un análisis mínimo para una ciudad (criterio de método):
+#### Análisis mínimo para una ciudad
 
-1. **Fuentes.** De qué ríos, embalses o acuíferos se abastece, con qué caudal y qué alternativa tiene.
-2. **Balance.** Oferta frente a demanda, mes a mes, para un año medio y uno seco. El índice de uso del agua de su subzona está en el Anexo 2 del ENA.
-3. **Autonomía.** Días de servicio con la fuente principal cortada.
-4. **Historia.** Cortes registrados, con su causa: sequía, turbiedad, daño de la infraestructura.
-5. **Futuro.** Cambio de la lluvia **por temporada** ([](../02_metodologia/23_escenarios_climaticos.md)) y de la demanda. La sequía hidrológica tiene baja confianza en el noroccidente de Suramérica {cite:p}`ranasinghe2021climate`, así que se prueban varios futuros.
+Es criterio de método de este libro. Se probó en Sincelejo en diciembre de 2026 y se corrigió con lo aprendido.
+
+1. **Fuentes y falla común.** De qué ríos, embalses o acuíferos se abastece la ciudad, con qué caudal y qué alternativa tiene. Luego, qué puede apagarlas **todas a la vez**: una línea eléctrica, una conducción o una bocatoma. Veinte pozos en el mismo circuito no son veinte respaldos.
+2. **Balance.** Depende de la fuente:
+   - *Superficial:* oferta frente a demanda, mes a mes, para un año medio y uno seco. El índice de uso del agua de la subzona está en el Anexo 2 del ENA.
+   - *Subterránea:* balance anual, porque la oferta la fijan los pozos y la concesión. Se añade la piezometría: sin ella no se sabe si el acuífero se agota.
+3. **Pérdidas de equilibrio.** Con qué porcentaje de pérdidas la oferta igualaría a la demanda, hoy y en el horizonte del análisis. Separar pérdidas técnicas (fugas) y comerciales (agua que se consume y no se factura): reducir las segundas solo baja la demanda si también baja el consumo.
+4. **Autonomía, en horas.** Volumen de los tanques entre caudal, con los tanques llenos y a la mitad. Es un límite alto: no toda el agua llega sin bombeo.
+5. **Historia de cortes.** Una fila por corte, con el formato de abajo.
+6. **Servicio.** Robustez, recuperación y punto débil, que se explican en seguida.
+7. **Futuro.** Cambio de la lluvia **por temporada** ([](../02_metodologia/23_escenarios_climaticos.md)) y de la demanda. La sequía hidrológica tiene baja confianza en el noroccidente de Suramérica {cite:p}`ranasinghe2021climate`, así que se prueban varios futuros.
+
+#### Tres indicadores de servicio
+
+Un estudio de la cuenca del río Bogotá mide su sistema hídrico con indicadores de robustez y resiliencia, en escenarios de sequía, lluvia y transición {cite:p}`munozpinzon2026assessment`. El libro adapta dos y añade el tercero:
+
+| Indicador | Qué mide en el estudio {cite:p}`munozpinzon2026assessment,munozpinzon2025appendix` | Cómo se usa aquí (criterio de método) |
+|---|---|---|
+| **Robustez** | Parte de la demanda de agua que se cubre. Límite de control: 90 % | Oferta entre demanda, con todo funcionando y con cada falla probable |
+| **Recuperación** (resiliencia) | Semanas seguidas por debajo del límite, de 0 a 52 | **Horas** desde que falla el servicio hasta que se normaliza, incluido el arranque del sistema |
+| **Punto débil** | Los autores señalan las subcuencas y embalses críticos | El peor valor entre zonas y escenarios, siempre junto al promedio |
+
+El tercero importa porque el promedio tapa los problemas. En el escenario más seco del estudio, las subcuencas cubren en promedio 70 % de su demanda, y las más críticas bajan hasta 31 % {cite:p}`munozpinzon2026assessment`.
+
+Para un corte de la captación, las horas sin servicio se aproximan así:
+
+$$
+H = \max(0,\; C + A - T)
+$$
+
+donde $C$ es la duración del corte, $A$ el tiempo de arranque después de recuperar la energía o la fuente, y $T$ la autonomía de los tanques, todo en horas. Las zonas altas tardan más, así que $H$ es un mínimo para ellas.
+
+```{caution}
+**Qué no copiar del estudio.** Sus límites son ajustables, según los propios autores. Su modelo de optimización trata el agua subterránea como un recurso que no se recarga y no incluye costos {cite:p}`munozpinzon2026assessment`: es útil para sistemas de embalses, no para una ciudad de pozos. Sus totales se citan con reserva: en la tabla 2, la solución combinada entrega más agua que la que la maximiza, lo que no debería ocurrir, y el texto no lo explica.
+```
+
+#### Cómo registrar los cortes
+
+| Columna | Contenido |
+|---|---|
+| `fecha` | Inicio del corte |
+| `causa` | `sequia`, `energia`, `tuberia`, `turbiedad`, `obra o mantenimiento`, `hurto` u otra declarada |
+| `tormenta_o_vendaval` | `si` o `no`: separa la causa directa de la amenaza que la produjo |
+| `descripcion` | Qué falló y a quién afectó |
+| `duracion_h` | Horas; vacío si no se informa |
+| `medio`, `url` | Fuente de cada fila |
+
+La mejor fuente es el registro del operador. Si solo hay prensa, dos reglas: **no se calculan frecuencias**, porque la muestra depende de lo que se publicó, y **se busca a propósito la causa contraria** a la que se sospecha.
+
+```{note}
+**Observación propia ([Sincelejo, 2026](https://mromerot.github.io/sincelejo/book/analisis/sequia/f-seguridad-hidrica)).** La ciudad se abastece de un acuífero con 23 pozos. En 20 cortes tomados de la prensa entre 2020 y 2026, la causa más repetida fue la energía (7) y ninguno se atribuyó a la sequía. El IDEAM sí la incluye entre las capitales afectadas en temporada seca {cite:p}`ideam2023ena`. Lección: la seguridad hídrica no se analiza solo desde este capítulo. Ver también [](312_vendavales.md), [](304_mov_masa.md) y [](../04_vulnerabilidad/44_infraestructura_critica.md).
+```
 
 Los **glaciares** explican poco del abastecimiento urbano: el ENA estima su aporte en 3 a 5 % del agua de sus cuencas de alta montaña, muy por debajo del páramo y del bosque altoandino {cite:p}`ideam2023ena`. Son una señal del cambio climático más que una fuente crítica.
 
@@ -199,7 +246,8 @@ El flujo de CLIMAAX usa precipitación del conjunto de cinco modelos CMIP6 de IS
 
 - Leer {cite:p}`nauditt2022evaluating`, {cite:p}`cerpareyes2022adjustment` y {cite:p}`ojedaflechas2020characterization` completos. Los dos últimos solo se conocen por su resumen.
 - Añadir un caso urbano de escasez (ID 857, Bogotá).
-- Probar el análisis mínimo de seguridad hídrica en una ciudad, y leer completos el ENA 2022 y su lista de municipios (aquí se usó el resumen).
+- Leer completos el ENA 2022 y su lista de municipios (aquí se usó el resumen).
+- Probar los indicadores de servicio con el registro de cortes de un operador y en una ciudad con fuente superficial. Bogotá sería el caso natural.
 - Verificar si el IDEAM ya cuenta con una evaluación nacional de amenaza de sequía posterior a 2019.
 
 ## Bibliografía recomendada

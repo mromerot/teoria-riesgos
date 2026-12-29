@@ -20,6 +20,8 @@ La vulnerabilidad es el componente que menos se revisa y puede ser la mayor fuen
 
 Para la exposición, los errores de una capa de población pesan poco en amenazas extensas, como el calor, y mucho en las localizadas, como la inundación o los movimientos en masa {cite:p}`ccdr2025tools`. Con las huellas pasa algo parecido: una comparación de siete productos globales en 135 áreas encontró diferencias entre ellos según el indicador, y uno con sesgo fuerte hacia un área mayor {cite:p}`balogun2026comparative` (preprint, sin revisión por pares). El chequeo de completitud está en [](../04_vulnerabilidad/41_exposicion.md).
 
+**Los totales de la fuente también se revisan** (criterio de método). Al transcribir una tabla se suman sus filas y se comparan con el total declarado. Si no coinciden, se usa la suma, se conserva el total y se informa la diferencia. En Sincelejo, los siete tanques de un informe oficial sumaban 17.021 m³ y el informe declaraba 17.373 {cite:p}`superservicios2015sabana`.
+
 ## 2. Pruebas de cordura de las salidas
 
 Son comprobaciones rápidas que descartan errores evidentes. Pasarlas no demuestra que el resultado sea bueno.
@@ -42,7 +44,8 @@ La plantilla de ciudad automatiza las que se pueden leer en una tabla: `python s
 1. **Eventos observados.** Comparar la extensión y las pérdidas modeladas con eventos registrados: el consolidado de emergencias de la UNGRD, los inventarios del SGC, las imágenes de un evento reciente ([](../recursos/fuentes_colombia.md)).
 2. **Mapas oficiales.** Medir el acuerdo con el mapa oficial de amenaza donde exista: qué parte de lo oficial capta el modelo, y qué parte de lo que marca queda fuera.
 3. **Referencias globales.** CCDR-tools sugiere ThinkHazard, el visor de GIRI, el atlas GAR y EM-DAT como contraste {cite:p}`ccdr2025tools`. Sirven a escala de país o de unidad administrativa, no de barrio.
-4. **Conocimiento local.** Presentar el mapa a quienes viven y trabajan en la zona, y anotar dónde no lo reconocen ([](21_flujo_general.md)).
+4. **Cifras publicadas.** Para series de salud o de servicios, comparar un corte con el que haya publicado la autoridad. Es rápido y descubre errores de filtro, de criterio territorial o de unidades.
+5. **Conocimiento local.** Presentar el mapa a quienes viven y trabajan en la zona, y anotar dónde no lo reconocen ([](21_flujo_general.md)).
 
 Una diferencia no prueba un error: los modelos usan datos y definiciones distintas. Sí obliga a buscar la explicación y a escribirla {cite:p}`ccdr2025tools`. Lo normal es que la mortalidad anual estimada supere el promedio histórico, porque los catálogos solo recogen lo registrado en una ventana corta {cite:p}`ccdr2025tools`.
 
@@ -66,6 +69,8 @@ En este ejemplo, el costo es el que más mueve la cifra, pero el modelo de eleva
 ```{warning}
 Cuantificar la incertidumbre puede dar una confianza falsa. El resultado vale lo que valgan las distribuciones que se le dieron, y hay incertidumbres que no se pueden cuantificar {cite:p}`climada2025docs`. El nivel 1 se debe presentar como una comparación de alternativas, no como un intervalo de confianza.
 ```
+
+**Series de tiempo.** En datos mensuales de brotes, sequías o caudales, los meses vecinos se parecen. Las pruebas que los suponen independientes exageran la confianza. Se usa una prueba que conserve la inercia y se informa el número de **eventos**, no solo el de datos. El ejemplo está en [](../03_amenazas/322_salud_clima.md) (criterio de método).
 
 ## 5. Comunicar la incertidumbre
 

@@ -2,7 +2,8 @@
 """Verifica que resultados/ cumpla el contrato de salida (resultados/LEEME.md).
 
 Uso: python scripts/verificar_salida.py [--estricto]
-Sale con código 1 si falta un parámetro obligatorio o una fuente.
+Sale con código 1 si falta un parámetro obligatorio o una fuente. Los de pérdidas
+(DEM, huellas, costos, curvas) solo se exigen con tipo_analisis = perdidas.
 Con --estricto, los parámetros 'por_defecto' también son error.
 También hace pruebas de cordura de las tablas: signos, monotonía de la curva,
 PAE coherente con la curva, población y valor expuesto como límites, y medidas.
@@ -15,19 +16,21 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 PARAMETROS = RAIZ / "resultados" / "parametros.csv"
 
-OBLIGATORIOS = [
-    "version_libro", "fecha_corrida",
+# Obligatorios en todo análisis.
+BASE = ["version_libro", "fecha_corrida", "tipo_analisis", "poblacion_total", "poblacion_fuente", "poblacion_anio"]
+# Obligatorios solo si tipo_analisis = perdidas (daño en dinero).
+PERDIDAS = [
     "dem_fuente", "dem_tipo", "dem_resolucion_m", "dem_respaldo_usado",
     "huellas_fuente", "huellas_completitud_pct", "huellas_fecha_extraccion", "huellas_licencia",
-    "poblacion_total", "poblacion_fuente", "poblacion_anio",
     "costo_fuente", "costo_residencial_usd_m2", "costo_residencial_rango_usd_m2",
     "contenidos_pct", "curva_dano_fuente",
     "escenarios_origen", "rp_minimo_escenarios", "pae_exclusiones",
 ]
 COLUMNAS = ["parametro", "valor", "unidad", "fuente", "nivel", "fecha_verificacion", "estado"]
-ESTADOS = {"verificado", "por_verificar", "por_defecto", "supuesto"}
+ESTADOS = {"verificado", "por_verificar", "por_defecto", "supuesto", "no_aplica"}
 NIVELES = {"local", "nacional", "global", "supuesto"}
 ENUMS = {
+    "tipo_analisis": {"perdidas", "indicadores"},
     "dem_tipo": {"superficie", "terreno"},
     "dem_respaldo_usado": {"si", "no"},
     "costo_fuente": {"gem", "jrc", "propio"},
@@ -103,6 +106,16 @@ def revisar_tablas(filas, errores, avisos):
                 if ruta.name in ("curva_excedencia.csv", "escenarios.csv"):
                     n += 1
                     revisar_curva(ruta, limites, errores, avisos)
+                elif ruta.name == "servicio.csv":
+                    n += 1
+                    for r in leer(ruta):
+                        cob, horas = num(r, "cobertura"), num(r, "horas_sin_servicio")
+                        if cob is not None and not 0 <= cob <= 1:
+                            errores.append(f"{nombre}: cobertura fuera de 0 a 1 en «{r.get('escenario')}»")
+                        if horas is not None and horas < 0:
+                            errores.append(f"{nombre}: horas sin servicio negativas en «{r.get('escenario')}»")
+                        if not (r.get("fuente") or "").strip():
+                            errores.append(f"{nombre}: «{r.get('escenario')}» no tiene fuente")
                 elif ruta.name == "pae.csv":
                     n += 1
                     for r in leer(ruta):
@@ -158,10 +171,26 @@ def main() -> int:
         filas = {r["parametro"].strip(): r for r in lector if r["parametro"].strip()}
 
     errores, avisos = [], []
-    for k in OBLIGATORIOS:
+    tipo = filas.get("tipo_analisis", {}).get("valor", "").strip()
+    if "tipo_analisis" not in filas:      # contratos anteriores a diciembre de 2026
+        tipo = "perdidas"
+        avisos.append("falta «tipo_analisis»: se supone «perdidas»")
+    con_perdidas = tipo != "indicadores"
+    for k in BASE + (PERDIDAS if con_perdidas else []):
+        if k == "tipo_analisis" and k not in filas:
+            continue
         if k not in filas or not filas[k]["valor"].strip():
             errores.append(f"falta el parámetro obligatorio «{k}»")
+    if not con_perdidas:
+        for paso in ("04_linea_base", "05_escenarios"):
+            for nombre in ("pae.csv", "curva_excedencia.csv"):
+                for ruta in (RAIZ / "resultados" / paso).rglob(nombre):
+                    errores.append(f"{ruta.relative_to(RAIZ)}: hay pérdidas, pero «tipo_analisis» es «indicadores»")
     for k, r in filas.items():
+        if not con_perdidas and k in PERDIDAS and not any(r[c].strip() for c in ("valor", "fuente")):
+            continue                      # fila vacía de la plantilla que este análisis no usa
+        if r["estado"].strip() == "no_aplica" and r["valor"].strip():
+            errores.append(f"«{k}»: «no_aplica» no lleva valor; la razón va en la fuente")
         if not r["fuente"].strip():
             errores.append(f"«{k}» no tiene fuente")
         if r["estado"].strip() not in ESTADOS:

@@ -113,6 +113,8 @@ Según el resumen de Hidalgo y Vega, en Colombia los eventos que causan más mue
 
 El Atlas recuerda que, si se agrupan las pérdidas de todos los eventos detonantes, el enfoque probabilista permite calcular la PAE de forma integrada ({cite:p}`ungrd2019atlas`; ver [](../02_metodologia/22_probabilista_pae.md)).
 
+Un movimiento lento también daña redes enterradas. Al inventariar lo expuesto conviene incluir las tuberías matrices que cruzan la zona inestable, y estimar el servicio que se pierde ([](../04_vulnerabilidad/44_infraestructura_critica.md)). Es criterio de método.
+
 ## 6. Clima
 
 Esta amenaza es sensible al clima porque las lluvias detonan la mayoría de los eventos. La evidencia disponible en la hoja de vigilancia para Colombia incluye:
