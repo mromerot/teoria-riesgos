@@ -95,26 +95,28 @@ Revisión del 2026-12-28 de la [lista del portal](https://mromerot.github.io/des
 
 1. ~~Riesgos clave en 5.1 (brecha 2)~~: escrito el 2026-12-28; falta probar la escala con actores.
 2. ~~Medidas de adaptación, 5.4 (brechas 1 y 13)~~: escrito el 2026-12-28; faltan el cuaderno y los costos unitarios.
-3. Escenarios del IDEAM en 2.3 (brecha 3).
-4. Validación, 2.4 (brecha 6), y actualización del validador.
-5. Lluvia extrema en 305 con cuaderno (brecha 4).
-6. Salud, 3.21 (brecha 5), probado con Leticia o Sincelejo.
-7. Prioridad 2, según lo que pida la siguiente ciudad.
+3. ~~Escenarios del IDEAM en 2.3 y 1.2 (brecha 3)~~: escrito el 2026-12-28; falta saber qué reducción de escala usó el IDEAM.
+4. ~~Validación, 2.4 (brecha 6), y validador~~: escrito y probado el 2026-12-28 con el piloto de Cali y con tablas defectuosas; falta el cuaderno de sensibilidad.
+5. ~~Lluvia extrema en 305 y cuaderno 321 (brecha 4)~~: 2026-12-28, Montería, cinco modelos; falta contrastar con estación.
+6. ~~Salud (brecha 5)~~: capítulo 322 (el 321 es el cuaderno), provisional; falta probarlo en Leticia o Sincelejo.
+7. ~~Prioridad 2 (brechas 7 a 12 y 14 a 16)~~: escritas el 2026-12-28 en 4.4, 308, 306, 4.3, 2.1, 5.3, 5.2 y 1.3. Son texto de método: ninguna se ha aplicado a una ciudad. Pendientes: función agrícola en 4.2 y cuaderno de inundación costera.
 
 ## Estado de lectura de las fuentes
 
 | Fuente | Estado |
 |---|---|
-| [CCDR-tools](https://gfdrr.github.io/CCDR-tools/home.html) | Leídas: riesgo, amenazas hidrometeorológicas, pobreza, aire, recursos externos; validación, en parte |
-| [CLIMAAX](https://handbook.climaax.eu/intro.html) | Leídas: riesgos clave, gestión, seguimiento, incertidumbre, resumen de flujos. En parte: participación, escenarios, lluvia extrema, costa, sequía agrícola |
-| [IPCC AR6 GTI cap. 12](https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter12.pdf) | Solo tabla 12.1 |
-| [IPCC AR6 GTII cap. 12](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Chapter12.pdf) y [cap. 16](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Chapter16.pdf) | Cap. 12: parte de la tabla 12.6. Cap. 16: parte del resumen ejecutivo y criterios de la sección 16.5.1 |
-| [IDEAM NT 2023-001](https://bart.ideam.gov.co/meteorologia/NOTAS_TECNICAS/NT_IDEAM-2023-001_METODOLOGIA_ESCENARIOS_CC.pdf) | Resumen y datos de entrada. Hay una guía más reciente (2026) sin leer |
-| [OMS/OPS 2021](https://www.paho.org/sites/default/files/2021-10/2021-cde-cliamte-change-vulnerability-assessment.pdf) | Solo estructura de pasos |
+| [CCDR-tools](https://gfdrr.github.io/CCDR-tools/home.html) | Leídas: riesgo, amenazas hidrometeorológicas, pobreza, aire, recursos externos y validación |
+| [CLIMAAX](https://handbook.climaax.eu/intro.html) | Leídas: riesgos clave, gestión, seguimiento, incertidumbre, resumen de flujos, lluvia extrema. En parte: participación, escenarios, costa, sequía agrícola |
+| [IPCC AR6 GTI cap. 12](https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter12.pdf) | Tabla 12.1 y sección 12.4.4 (Centro y Suramérica) |
+| [IPCC AR6 GTII cap. 12](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Chapter12.pdf) y [cap. 16](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Chapter16.pdf) | Cap. 12: resumen ejecutivo, salud, tablas 12.1 y 12.6 en parte. Cap. 16: parte del resumen ejecutivo y criterios de la sección 16.5.1 |
+| [IDEAM NT 2023-001](https://bart.ideam.gov.co/meteorologia/NOTAS_TECNICAS/NT_IDEAM-2023-001_METODOLOGIA_ESCENARIOS_CC.pdf) | Resumen, datos de entrada y resultados. El documento de escenarios de la Cuarta Comunicación (Armenta, 2024; publicado en 2026) se leyó en método, resultados anuales y conclusiones; faltan los capítulos trimestral y mensual |
+| [ENA 2022, resumen](https://ideam.gov.co/sites/default/files/prensa/publicaciones/resumen_ejecutivo_estudio_nacional_del_agua_2022.pdf) | Secciones de glaciares, uso del agua y desabastecimiento |
+| Ley 1931 de 2018 y Decreto 1807 de 2014 | Leídos los artículos citados en 1.3 |
+| [OMS/OPS 2021](https://www.paho.org/sites/default/files/2021-10/2021-cde-cliamte-change-vulnerability-assessment.pdf) | Los seis pasos; anexos sin leer |
 | E2050, modelación de la adaptación (`Modelacion_Adaptacion_Riesgo_Colombia.pdf`) | Resumen y secciones 3, 5.1, 6.1 y 7; el resto, en parte |
 | GIZ 2023, *Climate Risk Sourcebook* (`libros_referencia`) | Módulo de evaluación del riesgo e inicio del de adaptación |
 | [CLIMADA](https://climada-python.readthedocs.io/en/stable/user-guide/index.html) | Solo índice de módulos |
-| [GIRI](https://giri.unepgrid.ch/), [GlobalInfraRisk](https://vu-ivm.github.io/GlobalInfraRisk/), [Aqueduct](https://www.wri.org/aqueduct/tools) | Por la descripción de CCDR-tools o de buscador; sin leer |
+| [GIRI](https://giri.unepgrid.ch/), [GlobalInfraRisk](https://vu-ivm.github.io/GlobalInfraRisk/), [Aqueduct](https://www.wri.org/aqueduct/tools) | GlobalInfraRisk: páginas de introducción y método. Aqueduct: extractos. GIRI: el sitio no respondió; sin leer |
 | [ISO 14091:2021](https://www.iso.org/standard/68508.html) | Solo resumen; el texto es de pago |
 | [UNDRR, guía técnica de evaluación integral del riesgo (2022)](https://www.undrr.org/publication/technical-guidance-comprehensive-risk-assessment-and-planning-context-climate-change) | Sin leer (el sitio bloquea la descarga automática); abrir en el navegador |
-| [OMM-N.º 1150](https://library.wmo.int/records/item/60078-directrices-de-la-omm-sobre-servicios-de-prediccion-y-aviso-multirriesgos-que-tienen-en-cuenta-los-impactos) | Solo resultado de búsqueda |
+| [OMM-N.º 1150](https://library.wmo.int/records/item/60078-directrices-de-la-omm-sobre-servicios-de-prediccion-y-aviso-multirriesgos-que-tienen-en-cuenta-los-impactos) | A través de un artículo del Boletín de la OMM (2018); el texto completo no se pudo descargar |

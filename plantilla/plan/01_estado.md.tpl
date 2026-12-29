@@ -21,6 +21,8 @@ Creado: ${fecha}. Marcar `[x]`, poner fecha y notas al cerrar cada paso. Los pas
 ## 4. Línea base
 ${pasos_amenazas}
 
+- [ ] Pruebas de cordura, contraste con eventos observados y sensibilidad (`resultados/06_sintesis/sensibilidad.csv`)
+
 ## 5. Escenarios
 - [ ] Escenarios y periodos elegidos y justificados
 - [ ] Exposición y vulnerabilidad: ¿cambian o se fijan?

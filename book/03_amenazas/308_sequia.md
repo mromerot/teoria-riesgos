@@ -105,6 +105,41 @@ El capítulo de la serie 2021 presenta la metodología probabilista para el sect
 
 Un estudio sobre riesgo de sequía tropical combina datos abiertos de vulnerabilidad y amenaza en cuadrícula {cite:p}`nauditt2022evaluating`. Lo cito por el título; debe leerse para confirmar su alcance.
 
+### Seguridad hídrica: ¿le falta agua a la ciudad?
+
+Para una ciudad, el impacto más directo de la sequía es el desabastecimiento. La referencia nacional es el Estudio Nacional del Agua (ENA) 2022 del IDEAM {cite:p}`ideam2023ena`:
+
+- **Municipios afectados.** Entre 1998 y 2021, 565 municipios tuvieron al menos una afectación del acueducto en temporada **seca**, y 835 en temporada de **lluvia**. En 2017–2021 fueron 207 y 254. Bolívar, Córdoba, La Guajira y Sucre tuvieron afectaciones por temporada seca en al menos la mitad de sus municipios.
+- **Capitales.** En 2017–2021 se afectaron siete en temporada seca: Cartagena, Tunja, Valledupar, Montería, Riohacha, Santa Marta y Sincelejo.
+- **Relación con la sequía.** El 79 % de los 207 municipios tuvo sequía en los años con desabastecimiento. El 21 % restante no: ahí el problema puede estar en la fuente, la red o la demanda.
+- **Presión de uso.** El 17 % de las 316 subzonas hidrográficas tiene un índice de uso del agua alto, muy alto o crítico en un año medio, y el 30 % en un año seco.
+
+El dato de la temporada de lluvia importa: el agua también falta cuando una creciente o un deslizamiento daña la bocatoma o la enturbia. **La seguridad hídrica es un riesgo multiamenaza** y no solo un tema de sequía.
+
+Un análisis mínimo para una ciudad (criterio de método):
+
+1. **Fuentes.** De qué ríos, embalses o acuíferos se abastece, con qué caudal y qué alternativa tiene.
+2. **Balance.** Oferta frente a demanda, mes a mes, para un año medio y uno seco. El índice de uso del agua de su subzona está en el Anexo 2 del ENA.
+3. **Autonomía.** Días de servicio con la fuente principal cortada.
+4. **Historia.** Cortes registrados, con su causa: sequía, turbiedad, daño de la infraestructura.
+5. **Futuro.** Cambio de la lluvia **por temporada** ([](../02_metodologia/23_escenarios_climaticos.md)) y de la demanda. La sequía hidrológica tiene baja confianza en el noroccidente de Suramérica {cite:p}`ranasinghe2021climate`, así que se prueban varios futuros.
+
+Los **glaciares** explican poco del abastecimiento urbano: el ENA estima su aporte en 3 a 5 % del agua de sus cuencas de alta montaña, muy por debajo del páramo y del bosque altoandino {cite:p}`ideam2023ena`. Son una señal del cambio climático más que una fuente crítica.
+
+A escala global, Aqueduct del WRI ofrece indicadores de estrés hídrico. Sus autores lo presentan como una herramienta para priorizar, que debe completarse con análisis locales {cite:p}`wri2023aqueduct`. En Colombia se prefiere el ENA.
+
+### Sequía agrícola: pérdida de ingreso
+
+El flujo de sequía agrícola de CLIMAAX estima el ingreso que se pierde por falta de lluvia {cite:p}`climaax2025handbook`:
+
+| Componente | Qué usa CLIMAAX {cite:p}`climaax2025handbook` | Qué usar en Colombia (criterio de método) |
+|---|---|---|
+| Amenaza | Pérdida potencial de rendimiento por déficit de evapotranspiración, sin riego | El mismo cálculo, con lluvia y temperatura locales |
+| Exposición | Producción (MapSPAM) y valor (GAEZ) de 2020 | Área y producción municipal oficiales, más recientes |
+| Vulnerabilidad | Proporción con riego en 2015 | Distritos de riego y encuestas locales |
+
+El resultado es la pérdida **si no hubiera riego**, a unos 10 km de resolución {cite:p}`climaax2025handbook`: sirve para comparar zonas y cultivos, no para una finca. Para una ciudad importa por el abastecimiento de alimentos y por el empleo de su zona rural.
+
 ## 6. Clima
 
 La sequía es sensible al clima por dos vías, la variabilidad (El Niño) y la tendencia. El Atlas señala que la variabilidad ligada a El Niño y las tendencias de cambio climático influyen en la presencia de sequías meteorológicas {cite:p}`ungrd2019atlas`. CCDR-tools anticipa una reducción del almacenamiento natural de agua en dos tercios del planeta {cite:p}`ccdr2025tools`, con la advertencia de la sección [](../02_metodologia/23_escenarios_climaticos.md) sobre su alcance mundial.
@@ -163,7 +198,8 @@ El flujo de CLIMAAX usa precipitación del conjunto de cinco modelos CMIP6 de IS
 ## Pendiente
 
 - Leer {cite:p}`nauditt2022evaluating`, {cite:p}`cerpareyes2022adjustment` y {cite:p}`ojedaflechas2020characterization` completos. Los dos últimos solo se conocen por su resumen.
-- Añadir el caso urbano: desabastecimiento de acueductos y escasez en ciudades (ID 857, Bogotá), con las cifras del Estudio Nacional del Agua más reciente.
+- Añadir un caso urbano de escasez (ID 857, Bogotá).
+- Probar el análisis mínimo de seguridad hídrica en una ciudad, y leer completos el ENA 2022 y su lista de municipios (aquí se usó el resumen).
 - Verificar si el IDEAM ya cuenta con una evaluación nacional de amenaza de sequía posterior a 2019.
 
 ## Bibliografía recomendada

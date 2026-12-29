@@ -67,7 +67,24 @@ El resumen de Rangel-Buitrago (2020) atribuye la erosión del Caribe colombiano 
 
 La inundación costera con marea de tormenta y ascenso del nivel del mar usa niveles extremos del agua por periodo de retorno. CLIMAAX emplea el conjunto Global Flood Maps de Deltares (modelo GTSM v3.0 forzado con ERA5), con periodos de 2 a 250 años para el clima actual (hacia 2018) y para 2050 con RCP8.5, mapas de inundación «de bañera» de 3 segundos de arco, que no incluyen defensas existentes {cite:p}`climaax2025handbook`.
 
+El nivel relativo del mar en los océanos de la región subiría de 0,3–0,5 m (SSP1-2.6) a 0,5–0,9 m (SSP5-8.5) en 2081–2100 frente a 1995–2014, y el IPCC advierte que la cifra puede quedar corta donde el terreno se hunde {cite:p}`ranasinghe2021climate`, como en Cartagena.
+
 CCDR-tools reúne conjuntos de inundación costera y marea de tormenta que incluyen el efecto del ascenso del nivel del mar, y recomienda para proyecciones la herramienta de la NASA con datos del AR6 {cite:p}`ccdr2025tools`.
+
+### Inundación costera: flujo completo
+
+El flujo de CLIMAAX va del nivel del agua al daño {cite:p}`climaax2025handbook`. Los ajustes para Colombia son criterio de método:
+
+1. **Nivel extremo.** Obtener el nivel del agua por periodo de retorno (marea, tormenta y oleaje) de un modelo global y compararlo con el mareógrafo más cercano.
+2. **Nivel futuro.** Sumar el ascenso del mar del periodo y el escenario elegidos, **y la subsidencia local**, que en Cartagena explica buena parte del cambio {cite:p}`restrepoangel2021coastal`.
+3. **Extensión y profundidad.** Usar un mapa global para el tamizaje. En una costa plana, comprobar antes el error vertical del modelo de elevación {cite:p}`fragozo2026beyond`: si es mayor que el ascenso que se quiere medir, el mapa no puede distinguir los escenarios.
+4. **Contraste local.** Los mapas globales no incluyen defensas ni subsidencia, y su desempeño baja en estuarios y bahías semicerradas {cite:p}`climaax2025handbook`. Comparar con inundaciones observadas.
+5. **Daño.** Cruzar la profundidad con la exposición y su función de daño, e integrar en la curva de excedencia ([](../02_metodologia/22_probabilista_pae.md)).
+6. **Compuestos.** En ciudades de estuario, revisar la marea alta con lluvia o con creciente del río: el drenaje deja de evacuar ([](../01_conceptos/15_cascada_compuestos.md)).
+
+```{caution}
+Los mapas globales de CLIMAAX solo proyectan 2050 con RCP8.5 {cite:p}`climaax2025handbook`. No se mezclan con un escenario SSP de otra amenaza sin declararlo.
+```
 
 ## 3. Exposición
 

@@ -168,6 +168,8 @@ En un clima cálido todo el año, la «ola de calor» pasa a ser la condición t
 
 **Lectura conjunta.** La evidencia nacional sobre olas de calor es escasa (confianza baja), por lo que el capítulo sigue siendo provisional. Las olas de calor marinas del Caribe se suman como una variante a considerar para ciudades costeras.
 
+La evaluación de los efectos en salud, con el método de la OMS, está en [](322_salud_clima.md).
+
 ## Pendiente
 
 - Leer {cite:p}`giraldocharria2025urban` y {cite:p}`rivera20232022` completos.

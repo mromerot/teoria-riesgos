@@ -58,6 +58,8 @@ Formato largo, una fila por parámetro, con estas columnas:
 
 Por amenaza que aplique en `config/amenazas.yaml`, se agrega `amenaza_<clave>_metodo` (qué método y de qué nivel) y `amenaza_<clave>_calibrado` (`si` o `no`). Un puntaje heurístico sin calibrar se marca `no` y no se combina con dinero. Si hay un mapa oficial de la amenaza, el contraste con él se registra en `amenaza_<clave>_validacion` (qué mapa, qué cubre y qué no, y las medidas de acuerdo).
 
+Si se conoce el valor total de lo expuesto, se agrega `valor_expuesto_usd` (opcional): el validador lo usa como límite físico de la pérdida.
+
 Si hay un índice de vulnerabilidad social, se agregan `ivs_indicadores`, `ivs_pesos` e `ivs_modo` (`absoluto` o `relativo`). Entre ciudades solo se comparan índices en modo absoluto.
 
 ## Tablas por paso
@@ -74,8 +76,13 @@ Todas son CSV con encabezado, sin datos personales: cuando haya duda, se agrega 
 | `06_sintesis/financiamiento.csv` | `capa`, `desde_rp`, `hasta_rp`, `pae_usd`, `instrumento`, `costo_usd`, `supuesto_costo` |
 | `06_sintesis/priorizacion.csv` | `riesgo`, `amenaza`, `severidad_actual`, `severidad_futura`, `urgencia`, `capacidad`, `tolerancia`, `confianza`, `prioridad`, `razon` |
 | `06_sintesis/medidas.csv` | `medida`, `amenaza`, `componente`, `escenario`, `pae_sin_usd`, `pae_con_usd`, `costo_usd`, `vida_util_anios`, `tasa_descuento`, `beneficio_costo`, `riesgo_residual` |
+| `06_sintesis/sensibilidad.csv` | `amenaza`, `supuesto`, `valor_base`, `valor_probado`, `pae_base_usd`, `pae_usd`, `cambio_pct`, `cambia_prioridad` |
 
 La matriz guarda todos los valores intermedios, para poder reconstruir el cálculo.
+
+## Pruebas de cordura
+
+El validador revisa además las tablas de `04_linea_base/`, `05_escenarios/` y `medidas.csv`. Da **error** si hay pérdidas negativas, si la pérdida baja cuando sube el periodo de retorno, si la frecuencia no es 1/RP, si se supera la población total o el valor expuesto, o si hay beneficio-costo sin costo. Da **aviso** si todo es cero, si la PAE no cabe entre las cotas de su propia curva o si una medida aumenta la pérdida. Pasar estas pruebas no valida el resultado: falta contrastarlo con eventos observados y probar su sensibilidad (capítulo de validación del libro).
 
 ## Reglas
 

@@ -233,3 +233,10 @@ Resumen de todo lo abierto al cierre de la sesión. Estado: todo lo hecho está 
 - Pendiente: validar contra estaciones largas del IDEAM; revisión de la interpretación por el autor; probar con otros departamentos; versión con ERA5-Land o CHIRPS hasta el año actual.
 
 - 2026-11-21 (2): se añadió el análisis de ondículas (3.6 y 4.9; adaptado del Wavelet Cookbook de Project Pythia, con significancia contra ruido rojo y cono de influencia) y el ONI completo hasta ASO 2026 (años ENSO 2021–22 a 2025–26 solo descritos; ASO 2026 = +2,46 °C, El Niño en curso). **Pendiente:** TerraClimate termina en 2021; el plan es pasar a ERA5 mensual (CDS, 1940–2026), a la espera de la clave de API del CDS (se guarda en `~/.cdsapirc`, fuera del repo).
+
+## Brechas climáticas, segunda ronda (2026-12-28)
+
+- Capítulos nuevos: 2.4 validación y sensibilidad, 4.4 infraestructura crítica, 322 salud y clima (provisional). Cuaderno nuevo: 321 lluvia extrema en Montería, con 450 series anuales de NEX-GDDP-CMIP6 resumidas en `scripts/cuadernos/indices_lluvia_monteria.csv`.
+- Ampliados: 1.2, 1.3, 2.1, 2.3, 305, 306, 308, 4.3, 5.2 y 5.3. Detalle y lo que falta en `plan/02_brechas_climaticas.md`.
+- **Interfaz (R4):** cambian la lista de verificación, el contrato de salida (`sensibilidad.csv`, `valor_expuesto_usd` opcional), el validador (pruebas de cordura) y la clave `salud` de `nueva_ciudad.py`. Las ciudades ya creadas conservan su copia anterior.
+- Revisión humana pendiente: interpretación del cuaderno 321, capítulo de salud y procedimiento de interrupción de servicios.

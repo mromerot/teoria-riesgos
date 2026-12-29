@@ -27,8 +27,72 @@ El clima puede aumentar el riesgo de dos maneras: cambiando la frecuencia, la in
 | Ciclones tropicales | Aumento robusto de los más devastadores, aunque la atribución es difícil |
 
 ```{warning}
-Estas cifras son un resumen de CCDR-tools sobre el IPCC AR6, de alcance mundial. Antes de usarlas para una ciudad de Colombia hay que contrastarlas con los escenarios del IDEAM y con los resultados regionales del AR6. Quedan pendientes de verificar contra la fuente primaria.
+Estas cifras son un resumen de CCDR-tools sobre el IPCC AR6, de alcance mundial. Para una ciudad de Colombia no se usan estas, sino los resultados regionales y los escenarios del IDEAM de las dos secciones siguientes.
 ```
+
+## Qué dice el IPCC para el noroccidente de Suramérica
+
+El AR6 divide el continente en regiones. La mayor parte de Colombia cae en el **noroccidente de Suramérica** (NWS); la Orinoquia y la Amazonia se leen también con la región **norte** (NSA). El capítulo 12 del Grupo de Trabajo I resume los cambios por factor climático y dice cuánta confianza merece cada uno {cite:p}`ranasinghe2021climate`:
+
+| Factor | Cambio proyectado | Confianza |
+|---|---|---|
+| Temperatura media | Aumenta en toda la región | Virtualmente cierto |
+| Calor extremo | Aumenta | Alta |
+| Lluvia media | Aumenta en NWS y disminuye en NSA | Alta en NWS, media en NSA |
+| Lluvia extrema en NWS | Rango amplio entre modelos | **Baja** |
+| Sequía hidrológica en NWS | Sin señal clara | **Baja** |
+| Clima propicio para incendios | Aumenta en la Amazonia | Alta |
+| Glaciares de latitudes bajas | Pierden 67 ± 42, 86 ± 24 y 94 ± 13 % de su masa a fin de siglo (RCP2.6, 4.5 y 8.5) | Alta |
+| Nivel relativo del mar | Sube de 0,3–0,5 m (SSP1-2.6) a 0,5–0,9 m (SSP5-8.5) en 2081–2100 frente a 1995–2014; puede quedar corto donde hay subsidencia | Extremadamente probable que siga subiendo |
+| Costas arenosas | Retroceso mediano de 50 a 100 m a 2100 en NWS y NSA; algunos tramos podrían avanzar si siguen las tendencias actuales | Alta en el retroceso de la mayoría de las costas arenosas de la región |
+
+La tabla tiene una lectura práctica: el calor y el nivel del mar se pueden planear con una dirección clara, mientras que la **lluvia extrema** y la **sequía hidrológica** tienen baja confianza. Para esas dos no basta un valor central: hay que mostrar el rango y probar las medidas en varios futuros ([](../05_sintesis/54_medidas_adaptacion.md)).
+
+## Los escenarios oficiales de Colombia
+
+La referencia nacional es el documento de **escenarios de cambio climático de la Cuarta Comunicación Nacional**, del IDEAM {cite:p}`ideam2024escenarios`.
+
+### Con qué se hicieron
+
+| Aspecto | Elección del IDEAM {cite:p}`ideam2024escenarios` |
+|---|---|
+| Modelos | 25 modelos de CMIP6, de la base diaria NEX-GDDP (25 km) {cite:p}`thrasher2022nex` |
+| Escenarios | SSP1-2.6, SSP2-4.5, SSP3-7.0 y SSP5-8.5 |
+| Periodos | 2021–2040, 2041–2060, 2061–2080 y 2081–2100, frente a 1981–2010 |
+| Variables | Precipitación, temperatura media, máxima y mínima, humedad relativa, viento y radiación |
+| Resolución | 10 km en lluvia y temperatura; 25 km en viento y radiación |
+| Observaciones | Malla de 10 km con estaciones del IDEAM, CHIRPS y MERRA (1753 estaciones de lluvia y 215 de temperatura media) |
+| Ensamble | Los modelos pesan según su correlación con lo observado en cada píxel; los de correlación nula o negativa se excluyen |
+
+### Qué muestran
+
+| Periodo | Temperatura media | Lluvia anual |
+|---|---|---|
+| 2021–2040 | +0,5 a 2 °C | Dentro de la variabilidad normal (alrededor de 10 %); +10 a 20 % en el centro de la región Andina |
+| 2081–2100 | +0,7 a 2,5 °C (SSP1-2.6), 1 a 4 °C (SSP2-4.5), 1 a 5 °C (SSP3-7.0) y 2 a más de 5 °C (SSP5-8.5) | +8 a 45 % en las regiones Andina, Pacífica y Amazonia; −7 a −44 % en el Caribe y el oriente de la Orinoquia, con las mayores reducciones en La Guajira |
+
+Son rangos dentro del territorio, no márgenes de error. El documento advierte que los escenarios no son pronósticos, y muestra que los cambios de un trimestre o de un mes pueden diferir del anual {cite:p}`ideam2024escenarios`. Una ciudad con dos temporadas de lluvia debe mirar el cambio por temporada.
+
+### Límites que cambian el uso en una ciudad
+
+- **Dónde los modelos representan mal el clima.** La correlación con la lluvia observada es baja (menor a 0,5) en el sur de la región Andina y el centro del Pacífico. En temperatura es baja en la región Andina y el Pacífico, incluso negativa en algunos modelos {cite:p}`ideam2024escenarios`. En esas zonas el resultado del ensamble merece menos confianza.
+- **San Andrés y Providencia** se trabajó solo con las estaciones de los dos aeropuertos {cite:p}`ideam2024escenarios`.
+- **Diez kilómetros no es escala urbana.** Una ciudad mediana ocupa unas pocas celdas; ni la isla de calor ni el efecto de una ladera se ven.
+- **Los extremos diarios dependen del método de reducción de escala.** El documento compara tres técnicas y advierte que corregir el sesgo solo con factores mensuales suaviza o amplifica los extremos diarios de forma poco realista; recomienda el mapeo de cuantiles {cite:p}`ideam2024escenarios`. La sección de método no dice cuál se aplicó a las series publicadas: hay que preguntarlo al IDEAM antes de calcular extremos con ellas.
+
+```{warning}
+**Hay más de un producto del IDEAM.** La nota técnica 2023-001 usa otro método, con datos mensuales, y proyecta de +0,5 a +2,2 °C para SSP5-8.5 en 2081–2100 {cite:p}`ideam2023nt001`, muy por debajo de la Cuarta Comunicación. No se mezclan ni se comparan sin decirlo: cada resultado debe indicar documento, línea base, escenario y periodo.
+```
+
+### Cómo elegir los escenarios para una ciudad
+
+Este procedimiento es criterio de método de este libro, apoyado en las recomendaciones que se citan:
+
+1. **Partir del documento del IDEAM**, porque es la referencia que usan los planes del país, y leer el cambio por temporada en las celdas de la ciudad.
+2. **Usar al menos dos escenarios por separado.** CCDR-tools recomienda SSP2-4.5 y SSP3-7.0 como principales y SSP5-8.5 como prueba de estrés {cite:p}`ccdr2025tools`. No se promedian ([ver abajo](#sesgo-umbral)).
+3. **Elegir un periodo cercano y uno de mitad de siglo.** El cercano corresponde a los planes vigentes; el otro, a la vida útil de las obras.
+4. **Mostrar la dispersión entre modelos.** Para extremos hacen falta series diarias de varios modelos, no el promedio del ensamble. El cuaderno [](../03_amenazas/321_lluvia_extrema_monteria.ipynb) muestra por qué.
+5. **Contrastar con el AR6.** Si la dirección del cambio local contradice a la regional, o la confianza regional es baja, se declara.
 
 ## Índices climáticos
 
@@ -45,6 +109,7 @@ CCDR-tools calcula índices climáticos con proyecciones CMIP6 para el nivel sub
 
 La literatura recomendada por CLIMAAX para los escenarios combina trayectorias de emisiones y trayectorias socioeconómicas compartidas (SSP) {cite:p}`riahi2017ssp,climaax2025handbook`. Las trayectorias SSP describen distintos desarrollos de la sociedad que se cruzan con los niveles de emisión.
 
+(sesgo-umbral)=
 ## Del modelo a la estación: sesgo y umbral relativo
 
 Las proyecciones con reducción de escala siguen teniendo sesgo respecto de una estación, sobre todo en celdas costeras. En el caso de Montería, cinco modelos de NEX-GDDP-CMIP6 quedaron entre 1,4 y 1,8 °C bajo la temperatura máxima mediana de la estación del IDEAM y entre 1,7 y 2,2 °C bajo su percentil 90 {cite:p}`romero2026crc001`. Hay dos salidas, cada una con su límite:
@@ -68,6 +133,7 @@ Cada capítulo del libro responde en su sexto punto (ver [](../03_amenazas/_mold
 
 ## Pendiente
 
-- Incorporar los escenarios de cambio climático de Colombia (IDEAM, Tercera y Cuarta Comunicación Nacional) y sus datos de descarga.
-- Verificar los valores de la tabla de CCDR-tools en el AR6 y añadir los resultados regionales para el norte de Sudamérica.
-- Documentar cómo se elige el modelo CMIP6 y cómo se reduce de escala para ciudades.
+- Preguntar al IDEAM qué técnica de reducción de escala se aplicó a las series publicadas y bajo qué términos se descargan.
+- Leer los capítulos trimestral y mensual del documento del IDEAM; aquí solo se resumen los cambios anuales.
+- Verificar en el AR6 la cifra mundial de 20 % del PIB que recoge CCDR-tools.
+- Documentar cómo se elige un subconjunto de modelos cuando no se pueden usar los 25.

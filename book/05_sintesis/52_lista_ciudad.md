@@ -19,13 +19,14 @@ Esta lista convierte el libro en un procedimiento de trabajo. Sigue el flujo pro
 
 - [ ] Para cada amenaza de la [parte 3](../03_amenazas/index.md), responder: ¿aplica a esta ciudad? ¿Hay eventos históricos?
 - [ ] Anotar la base disponible: metodología oficial, estudios locales, solo datos globales.
-- [ ] Marcar las cascadas relevantes ([](51_sintesis_multiamenaza.md)).
+- [ ] Marcar las cascadas relevantes ([](51_sintesis_multiamenaza.md)) y dibujar una cadena de impacto por riesgo principal ([](../02_metodologia/21_flujo_general.md)).
+- [ ] Revisar los impactos que no son daño a edificios: salud ([](../03_amenazas/322_salud_clima.md)), agua ([](../03_amenazas/308_sequia.md)) y servicios ([](../04_vulnerabilidad/44_infraestructura_critica.md)).
 
 **Producto:** tabla de amenazas con su respaldo y su prioridad inicial.
 
 ## 3. Datos
 
-- [ ] Exposición: población, edificaciones, líneas vitales y suelo ([](../04_vulnerabilidad/41_exposicion.md)).
+- [ ] Exposición: población, edificaciones y suelo ([](../04_vulnerabilidad/41_exposicion.md)), y redes e instalaciones críticas ([](../04_vulnerabilidad/44_infraestructura_critica.md)).
 - [ ] Chequear la completitud de las huellas de edificios contra la superficie construida de GHSL, con más de una fuente de huellas, **antes** de calcular pérdidas.
 - [ ] Leer los términos de uso de cada fuente. Los datos por edificio de fuentes con términos restrictivos no se versionan ni se publican (`data/restringido/`).
 - [ ] Población: declarar fuente y año, y contrastar el total con cifras oficiales (el censo cuenta personas; el DANE publica además una cifra ajustada).
@@ -41,6 +42,7 @@ Esta lista convierte el libro en un procedimiento de trabajo. Sigue el flujo pro
 - [ ] Por amenaza, calcular el riesgo actual con el método de su capítulo.
 - [ ] Para amenazas probabilistas, obtener la curva de excedencia, la PAE y la pérdida con periodos de retorno de referencia ([](../02_metodologia/22_probabilista_pae.md)).
 - [ ] Para el resto, calcular la exposición a clases o la zonificación relativa.
+- [ ] Pasar las pruebas de cordura, contrastar con eventos observados y probar la sensibilidad ([](../02_metodologia/24_validacion_sensibilidad.md)).
 - [ ] Documentar las incertidumbres de cada resultado.
 
 **Producto:** un cuaderno o capítulo por amenaza con resultados reproducibles.
@@ -49,6 +51,7 @@ Esta lista convierte el libro en un procedimiento de trabajo. Sigue el flujo pro
 
 - [ ] Elegir los escenarios y periodos ([](../02_metodologia/23_escenarios_climaticos.md)) y justificarlos.
 - [ ] Decidir si la exposición y la vulnerabilidad cambian o se mantienen fijas, y decirlo en el informe.
+- [ ] Partir de los escenarios del IDEAM, indicar documento, línea base y periodo, y mostrar la dispersión entre modelos.
 - [ ] Repetir el cálculo de las amenazas sensibles al clima.
 
 **Producto:** tabla de resultados por escenario y periodo, junto con el caso histórico.
@@ -70,13 +73,28 @@ Esta lista convierte el libro en un procedimiento de trabajo. Sigue el flujo pro
 - [ ] Definir cuándo se repite el análisis y con qué indicadores se sigue.
 - [ ] Anotar lo que la ciudad enseñó sobre el libro, para llevarlo de vuelta (R5).
 
+### Indicadores de seguimiento
+
+CLIMAAX separa dos tareas: el **monitoreo** de los riesgos, incluidos los menos urgentes, y la **evaluación** del propio análisis, es decir, si sirvió y a quién {cite:p}`climaax2025handbook`. Los indicadores se comparan con una línea base. Un punto de partida, adaptado de su tabla:
+
+| Riesgo | Indicadores {cite:p}`climaax2025handbook` |
+|---|---|
+| Inundación y lluvia intensa | Número de desbordamientos, pérdidas y personas afectadas, desborde del alcantarillado, puntos bajos inundados |
+| Sequía | Pérdidas de cultivos y ganado, disponibilidad de agua en los hogares, área y personas afectadas |
+| Calor | Hospitalizaciones y muertes, productividad |
+| Incendios | Número, área y personas afectadas, interrupción de servicios |
+| Todos | Frecuencia e intensidad de los eventos, conciencia pública, capacidad institucional |
+| Análisis | Veces que se usó, decisiones que cambió, aceptación de los actores |
+
+**Cuándo repetir** (criterio de método): cada cuatro años, al comenzar un gobierno municipal, y antes si ocurre un desastre mayor, si cambian los escenarios oficiales o si se revisa el POT.
+
 ## Contrato de salida
 
 Cada repositorio de ciudad guarda sus resultados con la misma forma, para que se puedan auditar, repetir y comparar. La plantilla trae la especificación (`resultados/LEEME.md`), una tabla de parámetros (`resultados/parametros.csv`), los datos de la corrida (`config/corrida.yaml`) y un validador (`scripts/verificar_salida.py`).
 
 - **Parámetros con fuente.** Cada parámetro lleva valor, unidad, fuente, nivel (local, nacional, global o supuesto), fecha de verificación y estado (`verificado`, `por_verificar`, `por_defecto` o `supuesto`). Un parámetro `por_defecto` no se cita en la síntesis.
 - **Obligatorios.** Versión del libro, tipo de modelo de elevación y si hubo respaldo, fuente y completitud de las huellas, licencia de la fuente, población con fuente y año, fuente y rango del costo, curva de daño, origen de los escenarios, periodo de retorno mínimo y qué excluye la PAE.
-- **Validador.** Da error si falta un parámetro o una fuente, y avisos si la completitud es menor a 80 % o mayor a 120 %, si se usó un modelo de elevación de respaldo o si una amenaza no está calibrada. Con `--estricto`, los parámetros por defecto también son error.
+- **Validador.** Da error si falta un parámetro o una fuente, y avisos si la completitud es menor a 80 % o mayor a 120 %, si se usó un modelo de elevación de respaldo o si una amenaza no está calibrada. También hace pruebas de cordura de las tablas: signos, monotonía de la curva, límites de población y valor expuesto, y coherencia de la PAE y de las medidas ([](../02_metodologia/24_validacion_sensibilidad.md)). Con `--estricto`, los parámetros por defecto también son error.
 - **Tablas por paso.** `resultados/03_datos/`, `04_linea_base/<amenaza>/`, `05_escenarios/` y `06_sintesis/`, con las columnas mínimas que fija el contrato. Las corridas anteriores se archivan en `resultados/archivo/`.
 
 Se probó con el piloto de inundación de Cali. Esa prueba cambió tres cosas del contrato: los parámetros de OpenStreetMap pasaron a ser de «huellas», porque la fuente puede ser el catastro; se añadieron la licencia de la fuente y la carpeta `data/restringido/`; y se añadió un parámetro para registrar el contraste con mapas oficiales.

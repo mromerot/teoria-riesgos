@@ -71,6 +71,21 @@ Dos formas de usar la vulnerabilidad social, según la pregunta:
 
 Los resultados de la matriz y del bivariado son **relativos** al área estudiada; no se pueden comparar entre ciudades sin normalizar.
 
+### Mapa de riesgo y pobreza
+
+CCDR-tools cruza el riesgo y la pobreza en un mapa bivariado de 3 × 3 clases: la pobreza en terciles, y la exposición o el impacto anual esperado en tres rangos {cite:p}`ccdr2025tools`. La celda alta–alta señala dónde un evento encuentra a quienes menos pueden recuperarse. Para una ciudad:
+
+1. **Pobreza.** Usar el Índice de Pobreza Multidimensional del DANE, por manzana o sector si está disponible. CCDR-tools usa el Índice de Riqueza Relativa, de unos 2,4 km, que es relativo a cada país y debe ponderarse por población {cite:p}`ccdr2025tools`: para el interior de una ciudad es muy grueso.
+2. **Riesgo.** Una capa por amenaza, sin mezclar unidades.
+3. **Clases.** Declarar los cortes. Los terciles se calculan con la población de la ciudad, y por eso no comparan ciudades.
+4. **Dos lecturas.** Cuántas personas hay en cada celda, y qué parte de la población pobre está expuesta frente a la que no lo es. La segunda mide la **desigualdad** de la exposición.
+
+```{caution}
+Un mapa de pobreza y riesgo puede estigmatizar un barrio o usarse para justificar desalojos. Se publica con la explicación de las causas y de las medidas, y se conversa antes con la comunidad (criterio de método).
+```
+
+El mapa también corrige un sesgo del costo-beneficio: medir solo en dinero favorece a las zonas de mayor valor construido ([](../05_sintesis/54_medidas_adaptacion.md)).
+
 ## 6. Vulnerabilidad y clima
 
 La vulnerabilidad cambia con el desarrollo. CLIMAAX reconoce que casi no hay proyecciones de vulnerabilidad social a escala europea, y recurre a proyecciones de PIB per cápita y población rural alineadas con los SSP como proxy {cite:p}`climaax2025handbook,riahi2017ssp`. Para Colombia, la forma práctica es explicitar un supuesto: o la vulnerabilidad social se mantiene fija, o se proyecta con un escenario de desarrollo.

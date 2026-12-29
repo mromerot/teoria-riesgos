@@ -103,6 +103,31 @@ Cuando no hay modelación hidráulica, algunas herramientas abiertas estiman la 
 **Observación propia, sin publicar (por verificar).** En el piloto de Cali, el acuerdo entre el HAND y esa capa oficial fue débil: el proxy marcó solo una parte de los edificios que están en zona oficial, y la mayoría de lo que marcó quedó fuera de ella. Las cifras se reservan hasta contar con la autorización de la fuente. La conclusión de método es que el HAND sirve para priorizar, no para delimitar la amenaza.
 ```
 
+### Lluvia extrema e inundación pluvial: procedimiento
+
+La inundación pluvial ocurre cuando llueve más rápido de lo que el drenaje evacúa. No necesita un río, y los mapas de amenaza fluvial no la muestran. Este procedimiento adapta el flujo de lluvia extrema de CLIMAAX {cite:p}`climaax2025handbook` a los datos de Colombia; la adaptación es criterio de método.
+
+1. **Base de eventos e impactos.** Reunir los encharcamientos y daños por lluvia de los últimos años (emergencias de la UNGRD, bomberos, empresa de acueducto, prensa) con fecha, lugar y consecuencia. Los eventos pequeños cuentan: son los que omiten los mapas {cite:p}`canonbarriga2022prioritizing`.
+2. **Lluvia de cada evento.** Buscar en la estación más cercana la magnitud y la **duración**. Un mismo total inunda si cae en una hora y no si cae en un día.
+3. **Periodo de retorno.** Ubicar cada evento en la curva IDF del IDEAM, disponible para 2 a 100 años {cite:p}`ungrd2019atlas`.
+4. **Umbral por impacto.** Clasificar los eventos por severidad (baja, media, alta) y anotar desde qué intensidad y duración empieza cada clase. Un ejemplo de resultado, con **datos inventados**:
+
+   | Severidad | Consecuencia observada | Lluvia en una hora | Periodo de retorno |
+   |---|---|---|---|
+   | Baja | Encharcamiento de vías | 30 mm | Menos de 2 años |
+   | Media | Agua en viviendas de un barrio | 50 mm | 5 años |
+   | Alta | Varios barrios, vías cerradas, evacuaciones | 80 mm | 25 años |
+
+5. **Cambio con el clima.** Multiplicar la curva IDF por varios factores de cambio y ver con qué frecuencia se superaría cada umbral. El cuaderno [](321_lluvia_extrema_monteria.ipynb) lo muestra para Montería: con cinco modelos, el factor para 100 años va de 0,92 a 1,42. Por esa dispersión se prueban varios factores y no uno solo.
+6. **Dónde.** Para pasar del umbral al mapa hace falta un modelo de escorrentía con la red de drenaje ([ejemplos más abajo](#sintesis-inundacion)). Sin él, la salida honesta es la lista de puntos críticos observados, no una mancha de inundación.
+7. **Revisar los umbrales** después de cada temporada de lluvias.
+
+La tabla de umbrales sirve además para la alerta temprana ([](../05_sintesis/53_pmgrd.md)). CLIMAAX usa proyecciones europeas de 12 km {cite:p}`climaax2025handbook`; el cuaderno usa NEX-GDDP a 25 km, la base del IDEAM. Queda por evaluar si alguna simulación regional para Suramérica representa mejor la lluvia corta.
+
+```{warning}
+**Las curvas IDF suponen un clima estable.** Los estudios colombianos de no estacionariedad advierten que los diseños con series estacionarias pueden subestimar el caudal {cite:p}`jimenezu2022stationary`. Conviene revisar hasta qué año llega la serie de la curva que se use.
+```
+
 ## 3. Exposición
 
 La inundación expone a población, edificaciones, infraestructura vial y de servicios, y áreas agropecuarias. Los estudios de amenaza sirven para el ordenamiento territorial, la regulación de usos del suelo y la definición de zonas de protección ambiental {cite:p}`ungrd2019atlas`.
@@ -179,6 +204,7 @@ Los datos del Atlas son de 2019. Las cifras de estaciones y la disponibilidad de
 | Reducción: mitigación | Medidas estructurales de control de erosión y reforestación, protección comunitaria | {cite:p}`ungrd2019atlas` |
 | Manejo | Boletines, avisos y alertas del IDEAM | {cite:p}`ungrd2019atlas` |
 
+(sintesis-inundacion)=
 ## Síntesis de evidencia
 
 ```{note}
@@ -209,6 +235,7 @@ Los datos del Atlas son de 2019. Las cifras de estaciones y la disponibilidad de
 
 ## Pendiente
 
+- Aplicar el procedimiento de lluvia extrema a una ciudad con sus emergencias y su curva IDF, y comparar NEX-GDDP con la estación del IDEAM.
 - Verificar las citas de {cite:p}`kreibich2022unprecedented`, {cite:p}`jimenez2022nonstat` y {cite:p}`chanchi2023fuzzy` leyendo los artículos completos; hoy solo se apoyan en el objetivo declarado.
 - Añadir las curvas de daño y valores máximos de daño para Colombia (capítulo 4.2).
 - Añadir inundación pluvial urbana con los casos de SIDRo y Leticia y los sistemas urbanos de drenaje sostenible.

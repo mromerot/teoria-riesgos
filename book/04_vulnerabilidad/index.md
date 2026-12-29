@@ -17,3 +17,4 @@ Los capítulos de amenaza ([](../03_amenazas/index.md)) tratan cada fenómeno po
 | [](41_exposicion.md) | ¿Qué elementos están en la zona de amenaza y cómo se inventarían? |
 | [](42_funciones_dano.md) | ¿Cuánto daño produce cada intensidad de amenaza sobre cada tipo de elemento? |
 | [](43_vulnerabilidad_social.md) | ¿Qué condiciones sociales y de capacidad agravan o amortiguan la pérdida? |
+| [](44_infraestructura_critica.md) | ¿Qué redes y servicios pueden fallar, y a quién dejan sin servicio? |

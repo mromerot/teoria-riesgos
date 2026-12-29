@@ -49,7 +49,42 @@ La UNGRD figura como unidad de la Presidencia en el análisis del Banco Mundial 
 | Plan de desarrollo | Debe incorporar la gestión del riesgo | {cite:p}`ungrd2019atlas` |
 | Plan municipal de gestión del riesgo | Orienta conocimiento, reducción y manejo en el municipio | ver ley |
 | Planes de gestión del riesgo de entidades públicas y privadas (PGRDEPP) | El Atlas los presenta como reglamentación del artículo 42 de la Ley 1523. La guía de PMGRD cita el Decreto 2157 de 2017 como directriz para esos planes; alcance exacto: ver decreto | {cite:p}`ungrd2019atlas,ungrd2021pmgrd` |
-| Estudios de amenaza, vulnerabilidad y riesgo para el POT | Escalas y detalle definidos por la reglamentación sectorial | Ver capítulos de amenaza (p. ej. movimientos en masa) |
+| Estudios básicos y detallados para el POT | Escalas y contenido mínimos fijados por el Decreto 1807 de 2014 (ver abajo) | {cite:p}`decreto1807` |
+| Planes integrales de gestión del cambio climático | Adaptación y mitigación, por departamento y por sector (ver abajo) | {cite:p}`ley1931` |
+
+### Estudios de riesgo en el ordenamiento: Decreto 1807 de 2014
+
+Este decreto dice qué estudios de riesgo necesita un POT y con qué detalle {cite:p}`decreto1807`. Distingue dos niveles:
+
+| | Estudios básicos | Estudios detallados |
+|---|---|---|
+| Para qué | Revisar o adoptar un POT | Decidir en áreas con condición de amenaza o de riesgo |
+| Qué entregan | Zonificación de la amenaza, y delimitación de áreas con condición de amenaza y con condición de riesgo | Categorización del riesgo y medidas de mitigación |
+| Escala mínima, suelo urbano y de expansión | 1:5.000 | 1:2.000 |
+| Escala mínima, suelo rural | 1:25.000 | 1:5.000 (rural suburbano) |
+
+Los fenómenos obligatorios son inundación, avenidas torrenciales y movimientos en masa, en suelo urbano, de expansión y rural. Las demás amenazas se estudian con la información disponible, y donde se superponen varias hay que considerarlo {cite:p}`decreto1807`. Para un análisis urbano, esto tiene dos consecuencias:
+
+- **La escala.** Un resultado con datos globales o a 1:25.000 no reemplaza un estudio básico urbano. Sirve para priorizar dónde hacerlo.
+- **Las demás amenazas.** El calor, la sequía, la erosión costera o el nivel del mar no están entre los estudios obligatorios de este decreto, y por eso suelen faltar en los POT (inferencia propia; hay que comprobarla en cada ciudad).
+
+### Cambio climático: Ley 1931 de 2018
+
+La Ley 1931 fija las directrices para la gestión del cambio climático en las decisiones públicas y privadas {cite:p}`ley1931`. Lo que importa para una ciudad:
+
+| Instrumento | Quién lo formula | Relación con el análisis |
+|---|---|---|
+| Plan integral de gestión del cambio climático **territorial** (PIGCCT) | El departamento, con las autoridades ambientales (art. 8) | Parte de un análisis de vulnerabilidad y de un inventario de emisiones (art. 18) |
+| Plan integral **sectorial** (PIGCCS) | Los ministerios (art. 7) | Referencia para las medidas de cada sector |
+| Plan de desarrollo y POT | El municipio o distrito (art. 9) | Deben incorporar la gestión del cambio climático, con los planes territoriales y sectoriales como referencia |
+
+Los municipios costeros deben incluir, además, medidas de adaptación frente a la erosión costera {cite:p}`ley1931`. Entre sus principios está el costo-beneficio, que el libro desarrolla en [](../05_sintesis/54_medidas_adaptacion.md).
+
+```{important}
+**Un solo análisis, dos sistemas.** El riesgo de desastres entra por la Ley 1523 y el cambio climático por la Ley 1931. El resultado de una ciudad debe servir a los dos: la línea base alimenta el POT y el plan municipal de gestión del riesgo; los escenarios y las medidas, el plan de desarrollo y el PIGCCT. Esta lectura es criterio de método de este libro.
+```
+
+### Lo que piden las normas sobre el riesgo
 
 El Atlas afirma que los planes de desarrollo y de ordenamiento deben incorporar el riesgo como determinante y la gestión del riesgo de manera integral, para corregir lo que generó el riesgo en el pasado y evitar generar riesgos nuevos {cite:p}`ungrd2019atlas`. El análisis del Banco Mundial advierte brechas en el uso del suelo en cuencas y zonas urbanas, y en la articulación de los POT con otros planes {cite:p}`wb2012analysis`.
 
@@ -59,7 +94,8 @@ El Atlas afirma que los planes de desarrollo y de ordenamiento deben incorporar 
 |---|---|---|
 | Mapas de amenaza, exposición y vulnerabilidad | Conocimiento | POT, plan municipal |
 | Curva de excedencia, PAE y pérdida máxima probable | Conocimiento, y protección financiera de Reducción | Estrategia de protección financiera |
-| Escenarios con cambio climático | Conocimiento, y reducción prospectiva | Planes de desarrollo y de adaptación |
+| Escenarios con cambio climático | Conocimiento, y reducción prospectiva | Planes de desarrollo, POT y PIGCCT |
+| Riesgos clave y medidas evaluadas | Reducción | Plan municipal, plan de desarrollo y PIGCCT |
 | Tablas de medidas por amenaza | Reducción y manejo | Plan municipal y estrategia de respuesta |
 | Índice de vulnerabilidad social y capacidades | Conocimiento | Priorización territorial |
 
@@ -72,6 +108,7 @@ El Atlas explica el riesgo creciente como construcción social: crecimiento deso
 ## Pendiente
 
 - Contrastar con el texto oficial los artículos de la Ley 1523 (procesos, estructura del sistema, planes municipales, artículo 42 y análisis específicos de riesgo) y sus decretos reglamentarios.
-- Documentar la normativa de ordenamiento territorial que fija los estudios de riesgo (por ejemplo, la reglamentación sectorial de vivienda y territorio) con sus fechas.
-- Documentar el Plan Nacional de Gestión del Riesgo vigente y las políticas de cambio climático (plan nacional de adaptación, ley de cambio climático).
+- Confirmar cómo quedó compilado el Decreto 1807 de 2014 en el Decreto 1077 de 2015 y si tuvo cambios.
+- Documentar el Plan Nacional de Gestión del Riesgo vigente y el plan nacional de adaptación al cambio climático.
+- Leer las modificaciones de la Ley 2169 de 2021 a la Ley 1931 (sistema de información, art. 26).
 - Añadir las normas sismorresistentes y de construcción (NSR-10) en un apartado propio, con enlace a [](../03_amenazas/301_sismo.md).

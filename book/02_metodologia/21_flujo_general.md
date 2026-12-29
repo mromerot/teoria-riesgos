@@ -54,6 +54,29 @@ Este es el orden de trabajo que seguirán los capítulos de amenaza y las aplica
 5. **Escenarios.** Cambio de la amenaza hidrometeorológica y de la exposición. Ver [](23_escenarios_climaticos.md).
 6. **Síntesis y medidas.** Comparación entre amenazas y medidas por proceso de la Ley 1523 {cite:p}`ley1523`.
 
+## Quién participa y cuándo
+
+CLIMAAX pone la participación en el centro de la evaluación, porque mejora la calidad del análisis, le da legitimidad y crea capacidad {cite:p}`climaax2025handbook`. Recomienda participar en todos los pasos, y advierte que algunos grupos tienen menos acceso por género, etnia, edad, ingreso o lugar de residencia {cite:p}`climaax2025handbook`. Una reunión abierta no basta para incluirlos.
+
+| Paso | Qué aporta la participación | Quiénes (ejemplos) |
+|---|---|---|
+| Alcance | Qué decisiones importan y qué se considera grave | Alcaldía, consejo municipal de gestión del riesgo, juntas de acción comunal |
+| Amenazas | Eventos que no están en los registros | Habitantes antiguos, bomberos, Cruz Roja, Defensa Civil |
+| Datos | Correcciones al mapa y a la exposición | Empresas de servicios, líderes de barrio |
+| Riesgos clave | Tolerancia y prioridad ([](#riesgos-clave)) | Quienes deciden y quienes sufren el daño |
+| Medidas | Aceptación, costos ocultos, efectos no deseados | Comunidad afectada, secretarías, sector privado |
+| Seguimiento | Qué cambió en el terreno | Los mismos del primer paso |
+
+La tabla es criterio de método. Para cada riesgo clave se nombra un **responsable**, porque un riesgo sin responsable no pasa a un plan.
+
+### Cadenas de impacto
+
+Una cadena de impacto es un diagrama que une la amenaza, sus efectos intermedios y el daño final, con los factores de exposición y vulnerabilidad que actúan en cada eslabón. La guía de la GIZ y Eurac la usa como base de la evaluación {cite:p}`zebisch2023climate`. Un ejemplo ilustrativo:
+
+> Lluvia intensa → drenaje insuficiente → agua en la vía principal → ambulancias sin paso → atención tardía
+
+Se construye con los actores, antes de elegir los datos, y sirve para tres cosas: descubrir impactos que ningún mapa muestra, decidir qué indicador medir en cada eslabón y ver dónde puede cortar la cadena una medida. Las relaciones entre amenazas están en [](../01_conceptos/15_cascada_compuestos.md).
+
 ## Pendiente
 
 - Verificar en la documentación de CLIMADA qué módulos usa para la valoración de medidas de adaptación y citarlos con precisión.

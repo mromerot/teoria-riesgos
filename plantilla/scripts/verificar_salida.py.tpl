@@ -4,6 +4,8 @@
 Uso: python scripts/verificar_salida.py [--estricto]
 Sale con código 1 si falta un parámetro obligatorio o una fuente.
 Con --estricto, los parámetros 'por_defecto' también son error.
+También hace pruebas de cordura de las tablas: signos, monotonía de la curva,
+PAE coherente con la curva, población y valor expuesto como límites, y medidas.
 """
 import argparse
 import csv
@@ -31,6 +33,112 @@ ENUMS = {
     "costo_fuente": {"gem", "jrc", "propio"},
     "escenarios_origen": {"local", "estudio", "por_defecto"},
 }
+
+
+def leer(ruta):
+    with ruta.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def num(fila, col):
+    """Número de una celda, o None si está vacía o no existe. Un texto no numérico es error del llamador."""
+    v = (fila.get(col) or "").strip()
+    return float(v) if v else None
+
+
+def cotas_pae(curva):
+    """Cotas de la PAE de una curva [(rp, pérdida)]: sin cola abajo; con la última pérdida constante arriba."""
+    c = sorted(curva)
+    f = [1 / rp for rp, _ in c]
+    baja = sum((f[i] - f[i + 1]) * c[i][1] for i in range(len(c) - 1))
+    alta = sum((f[i] - f[i + 1]) * c[i + 1][1] for i in range(len(c) - 1)) + f[-1] * c[-1][1]
+    return baja, alta
+
+
+def revisar_curva(ruta, limites, errores, avisos):
+    """Revisa curva_excedencia.csv o escenarios.csv. Devuelve [(rp, pérdida)] si se puede usar."""
+    nombre, puntos = ruta.relative_to(RAIZ), []
+    for r in leer(ruta):
+        rp, per, frec, pob = (num(r, c) for c in ("rp", "perdida_usd", "frecuencia_anual", "poblacion"))
+        if rp is None or rp <= 0:
+            errores.append(f"{nombre}: fila sin periodo de retorno válido")
+            continue
+        if frec is not None and abs(frec * rp - 1) > 0.05:
+            errores.append(f"{nombre}: en RP {rp:g} la frecuencia no es 1/RP")
+        for v, que in ((per, "pérdida"), (pob, "población")):
+            if v is not None and v < 0:
+                errores.append(f"{nombre}: {que} negativa en RP {rp:g}")
+        if pob is not None and limites["poblacion"] and pob > limites["poblacion"]:
+            errores.append(f"{nombre}: en RP {rp:g} la población afectada supera la población total")
+        if per is not None:
+            if limites["valor"] and per > limites["valor"]:
+                errores.append(f"{nombre}: en RP {rp:g} la pérdida supera el valor expuesto (¿unidades?)")
+            puntos.append((rp, per))
+    puntos.sort()
+    if len({rp for rp, _ in puntos}) < len(puntos):
+        avisos.append(f"{nombre}: periodos de retorno repetidos; no se revisa la monotonía")
+        return []
+    for (r1, p1), (r2, p2) in zip(puntos, puntos[1:]):
+        if p2 < p1:
+            errores.append(f"{nombre}: la pérdida baja de RP {r1:g} a RP {r2:g}; debe crecer con el periodo de retorno")
+    if puntos and all(p == 0 for _, p in puntos):
+        avisos.append(f"{nombre}: todas las pérdidas son cero; revisar que las capas se superpongan (CRS)")
+    return puntos
+
+
+def revisar_tablas(filas, errores, avisos):
+    """Pruebas de cordura. No dicen que el resultado sea bueno: solo descartan errores evidentes."""
+    def limite(clave):
+        try:
+            return float(filas.get(clave, {}).get("valor", ""))
+        except ValueError:
+            return None
+
+    limites = {"poblacion": limite("poblacion_total"), "valor": limite("valor_expuesto_usd")}
+    res, n = RAIZ / "resultados", 0
+    for paso in ("04_linea_base", "05_escenarios"):
+        for ruta in sorted((res / paso).rglob("*.csv")):
+            nombre = ruta.relative_to(RAIZ)
+            try:
+                if ruta.name in ("curva_excedencia.csv", "escenarios.csv"):
+                    n += 1
+                    revisar_curva(ruta, limites, errores, avisos)
+                elif ruta.name == "pae.csv":
+                    n += 1
+                    for r in leer(ruta):
+                        pae = num(r, "pae_usd")
+                        if pae is None:
+                            continue
+                        if pae < 0:
+                            errores.append(f"{nombre}: PAE negativa")
+                        curva = ruta.with_name("curva_excedencia.csv")
+                        puntos = [(num(x, "rp"), num(x, "perdida_usd")) for x in leer(curva)] if curva.exists() else []
+                        puntos = [p for p in puntos if p[0] and p[1] is not None]
+                        if len(puntos) > 1:
+                            baja, alta = cotas_pae(puntos)
+                            if not baja * 0.99 <= pae <= alta * 1.01:
+                                avisos.append(f"{nombre}: la PAE ({pae:.4g}) está fuera de las cotas de su curva "
+                                              f"({baja:.4g} a {alta:.4g}); explicar la diferencia")
+            except ValueError as e:
+                errores.append(f"{nombre}: valor no numérico ({e})")
+    ruta = res / "06_sintesis" / "medidas.csv"
+    if ruta.exists():
+        n += 1
+        for r in leer(ruta):
+            m = r.get("medida") or "sin nombre"
+            try:
+                sin, con, costo = (num(r, c) for c in ("pae_sin_usd", "pae_con_usd", "costo_usd"))
+                bc = num(r, "beneficio_costo")
+            except ValueError as e:
+                errores.append(f"medidas.csv, «{m}»: valor no numérico ({e})")
+                continue
+            if any(v is not None and v < 0 for v in (sin, con, costo)):
+                errores.append(f"medidas.csv, «{m}»: PAE o costo negativo")
+            if sin is not None and con is not None and con > sin:
+                avisos.append(f"medidas.csv, «{m}»: la PAE con la medida es mayor que sin ella; error o maladaptación")
+            if bc is not None and not costo:
+                errores.append(f"medidas.csv, «{m}»: hay beneficio-costo sin costo")
+    return n
 
 
 def main() -> int:
@@ -81,11 +189,12 @@ def main() -> int:
         if k.startswith("amenaza_") and k.endswith("_calibrado") and filas[k]["valor"].strip() == "no":
             avisos.append(f"«{k[:-10]}» no está calibrada: no combinar con dinero")
 
+    tablas = revisar_tablas(filas, errores, avisos)
     for m in avisos:
         print(f"AVISO: {m}")
     for m in errores:
         print(f"ERROR: {m}")
-    print(f"{len(errores)} errores, {len(avisos)} avisos, {len(filas)} parámetros.")
+    print(f"{len(errores)} errores, {len(avisos)} avisos, {len(filas)} parámetros, {tablas} tablas revisadas.")
     return 1 if errores else 0
 
 

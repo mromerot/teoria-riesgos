@@ -61,6 +61,24 @@ La priorización de la guía compara frecuencia o recurrencia con magnitud {cite
 4. Fijar condiciones de actualización (paso 7), como nuevos estudios de amenaza o eventos mayores.
 5. Mantener el horizonte de 12 años (tres periodos de gobierno) para el componente programático.
 
+## Del análisis a la alerta basada en impacto
+
+Un aviso meteorológico dice cuánto va a llover. Un aviso **basado en impacto** dice qué puede pasar y qué hacer. La Organización Meteorológica Mundial recomienda ese enfoque en sus directrices de 2015, y describe la herramienta central: una **matriz** que cruza la probabilidad de un peligro con la severidad de su impacto, construida en conjunto por el servicio meteorológico y la entidad de gestión de desastres {cite:p}`campbell2018impactos`.
+
+El análisis de riesgo de la ciudad aporta la mitad de esa matriz. Un ejemplo de su uso, con **datos inventados**:
+
+| Umbral ([](../03_amenazas/305_inundacion.md)) | Impacto esperado | Probabilidad baja | Probabilidad alta |
+|---|---|---|---|
+| 30 mm en una hora | Vías encharcadas | Sin aviso | Aviso: desvíos listos |
+| 50 mm en una hora | Agua en viviendas del barrio A | Aviso: revisar bombas y sumideros | Alerta: avisar a los hogares |
+| 80 mm en una hora | Varios barrios | Alerta: equipos en sitio | Alarma: evacuar zonas definidas |
+
+Cada celda debe tener una **acción, un responsable y un tiempo**; sin eso, la matriz no cambia el resultado. Si las acciones y su financiación se acuerdan antes del evento, se habla de acción anticipatoria. Las falsas alarmas y los eventos sin aviso se registran para ajustar los umbrales.
+
+```{important}
+Las alertas oficiales las emiten el IDEAM y las autoridades de gestión del riesgo. Esta matriz es un insumo para el plan municipal, no un sistema de alerta.
+```
+
 ## Pendiente
 
 - Verificar la vigencia de la guía y del Marco Estratégico 2018–2022 citado en el paso 2.

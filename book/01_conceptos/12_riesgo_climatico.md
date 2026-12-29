@@ -28,7 +28,7 @@ CCDR-tools recoge los cambios principales que prevé el sexto informe del IPCC {
 | Sequía | Gran reducción del almacenamiento natural de agua en dos tercios del mundo, sobre todo en el hemisferio sur |
 | Ciclones tropicales | Aumento robusto de las tormentas más devastadoras, con hasta el doble de frecuencia bajo 2,5 °C de calentamiento |
 
-Son cifras globales de una herramienta de síntesis. Cada capítulo de amenaza ([](../03_amenazas/index.md)) indica que hay que contrastarlas con el AR6 y con estudios colombianos antes de aplicarlas a una ciudad.
+Son cifras globales de una herramienta de síntesis, y no se aplican a una ciudad. Para el noroccidente de Suramérica, el AR6 da alta confianza al aumento del calor extremo y de la lluvia media, pero **baja confianza** a los cambios de la lluvia extrema y de la sequía hidrológica {cite:p}`ranasinghe2021climate`. Para Colombia, los escenarios del IDEAM proyectan más lluvia anual a fin de siglo en las regiones Andina, Pacífica y Amazonia, y menos en el Caribe y el oriente de la Orinoquia {cite:p}`ideam2024escenarios`. El detalle y sus límites están en [](../02_metodologia/23_escenarios_climaticos.md).
 
 Los sismos y los volcanes no dependen del clima. Los movimientos en masa sí, de forma indirecta, porque la lluvia es uno de sus detonantes ([](../03_amenazas/304_mov_masa.md)).
 
@@ -75,11 +75,10 @@ CLIMAAX distingue incertidumbres de los datos de entrada, de los modelos y de la
 
 - La **variabilidad natural** entre modelos y años, que el rango del ensamble (p10–p90) intenta cubrir {cite:p}`ccdr2025tools`.
 - La **atribución débil** para algunas amenazas, como los ciclones tropicales {cite:p}`ccdr2025tools`.
-- La **escala**: los modelos globales tienen resolución gruesa, y la isla de calor urbana o los efectos de ladera no aparecen sin reducción de escala (ver [](../03_amenazas/309_calor.md)).
+- La **escala**: los modelos globales tienen resolución gruesa (los escenarios del IDEAM llegan a 10 km {cite:p}`ideam2024escenarios`), y la isla de calor urbana o los efectos de ladera no aparecen sin reducción de escala (ver [](../03_amenazas/309_calor.md)).
 
 ## Pendiente
 
-- Documentar la resolución y la reducción de escala de los productos disponibles para Colombia.
-- Reunir proyecciones de cambio climático del IDEAM y estudios colombianos de la hoja de vigilancia, por amenaza.
-- Verificar la tabla de cambios esperados contra el AR6 y la fuente primaria de la cifra de 20 % del PIB.
+- Reunir los estudios colombianos de cambio climático de la hoja de vigilancia, por amenaza.
+- Verificar la fuente primaria de la cifra de 20 % del PIB.
 - Añadir la relación con El Niño–La Niña, que domina la variabilidad interanual en Colombia ([](../03_amenazas/308_sequia.md)).
