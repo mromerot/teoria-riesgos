@@ -14,7 +14,7 @@ resultados/
   03_datos/                 completitud de cada fuente de huellas, resumen de exposición, calibración de población
   04_linea_base/<amenaza>/  escenarios.csv, curva_excedencia.csv, pae.csv
   05_escenarios/<amenaza>/  mismos archivos, por escenario climático
-  06_sintesis/              matriz.csv, financiamiento.csv, priorizacion.csv
+  06_sintesis/              matriz.csv, financiamiento.csv, priorizacion.csv, medidas.csv
 ```
 
 La corrida se describe en `config/corrida.yaml` (versión del libro, fecha, quién ejecutó). Los parámetros van en `parametros.csv`, nunca solo dentro de un cuaderno.
@@ -72,6 +72,8 @@ Todas son CSV con encabezado, sin datos personales: cuando haya duda, se agrega 
 | `04_linea_base/<amenaza>/pae.csv` | `pae_usd`, `pae_poblacion`, `metodo_integracion`, `cola` |
 | `06_sintesis/matriz.csv` | `amenaza`, `p90_puntaje`, `probabilidad`, `poblacion_expuesta_pct`, `servicio_critico`, `impacto`, `puntaje`, `calificacion` |
 | `06_sintesis/financiamiento.csv` | `capa`, `desde_rp`, `hasta_rp`, `pae_usd`, `instrumento`, `costo_usd`, `supuesto_costo` |
+| `06_sintesis/priorizacion.csv` | `riesgo`, `amenaza`, `severidad_actual`, `severidad_futura`, `urgencia`, `capacidad`, `tolerancia`, `confianza`, `prioridad`, `razon` |
+| `06_sintesis/medidas.csv` | `medida`, `amenaza`, `componente`, `escenario`, `pae_sin_usd`, `pae_con_usd`, `costo_usd`, `vida_util_anios`, `tasa_descuento`, `beneficio_costo`, `riesgo_residual` |
 
 La matriz guarda todos los valores intermedios, para poder reconstruir el cálculo.
 

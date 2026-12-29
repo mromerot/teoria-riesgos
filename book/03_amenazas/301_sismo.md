@@ -242,6 +242,7 @@ La NSR-22 es una propuesta que, según el capítulo citado, debía ser estudiada
 - Añadir las funciones de vulnerabilidad del Atlas con sus parámetros y las pérdidas anuales esperadas por sismo para ciudades de referencia.
 - Buscar la cifra de población en zonas de amenaza sísmica intermedia y alta. El capítulo no la usa: la cifra de 87 % de mis notas no aparece en el texto extraído del Atlas, y la de 83 % del estudio de Sabana Centro no se verificó. No citar ninguna hasta hallar la fuente.
 - Añadir el caso de Bogotá, Medellín y Cali (DOI 10.1177/8755293020942537) y la reevaluación de la serie 2021, capítulo 2, para infraestructura escolar.
+- Revisar el proyecto TREQ de GEM para Cali: publica en formato OpenQuake el modelo de amenaza, las condiciones de sitio, la exposición, 13 escenarios y los resultados de riesgo, con licencia CC BY-SA 4.0 {cite:p}`yepes2022treq`. Es la base más directa para un caso colombiano reproducible; falta leer su reporte y ejecutarlo.
 - Documentar herramientas: OpenQuake (GEM) y CAPRA/CRISIS. Quedan por contrastar con su documentación.
 
 ## Bibliografía recomendada

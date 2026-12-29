@@ -48,10 +48,53 @@ El libro cubre bien la **amenaza** y el cálculo básico del riesgo. Lo que falt
 - Fathom: licencia comercial. Usar JRC, Aqueduct, UNEP/CDRI o Deltares, que CCDR-tools marca como abiertos.
 - Del portal, como fuentes del libro: prensa, videos y repositorios individuales sin respaldo institucional.
 
+## Repositorios del portal
+
+Revisión del 2026-12-28 de la [lista del portal](https://mromerot.github.io/desastres/repositorios/): descripción, licencia y actividad en GitHub. **No se ejecutó ni se leyó el código de ninguno.** Los marcados con * no están en la lista; son de las mismas organizaciones.
+
+### Usar
+
+| Repositorio | Licencia | Para qué | Dónde |
+|---|---|---|---|
+| `gem/treq-riesgo-urbano` (Cali) | CC BY-SA 4.0 | Modelo sísmico urbano completo en formato OpenQuake; exposición por tipología | 301 y 4.1; primer caso colombiano reproducible |
+| `gem/oq-engine`* | AGPL-3.0 | Motor de amenaza y riesgo para correr TREQ | 301 |
+| `CLIMAAX/FLOODS`, `HEAVY_RAINFALL`, `DROUGHTS`, `HEATWAVES`, `FIRE`, `MULTI`* | Apache-2.0 | Cuadernos por amenaza; se toma el método, no los datos europeos. `MULTI` trata calor y lluvia en aeropuertos | Brechas 4, 7, 9 y 10 |
+| `GFDRR/CCDR-tools` | GPL-3.0 (o comercial) | Tamizaje, pobreza, validación | 2.4 y 4.3 |
+| `GFDRR/urban_validation`* | MIT | Compara siete productos de huellas y construcción en 135 áreas (preprint arXiv 2609.28154) | 4.1: elegir fuente de huellas |
+| `GFDRR/urban_nbsos`* | Por revisar | Oportunidades de soluciones basadas en la naturaleza | 5.4 (ya citado) |
+| Disaster Risk Pooling (IDF y Banco Mundial) | Por revisar | Fondos y capas de financiación, con fin educativo | 5.4 (ya citado) |
+| Tutoriales C3S (ECMWF) | Por revisar | GloFAS, índice de incendio FWI, CMIP6, pronóstico estacional; enlaza `ibicus` para corregir sesgo | 2.3, 305 y 310 |
+| `GFDRR/rdl-standard`* | CC BY-SA 4.0 | Metadatos de riesgo | Contrato de salida |
+
+### Consultar con reservas
+
+| Repositorio | Reserva |
+|---|---|
+| `Niyam-Projects/sphere` (MIT) y `nhrap-hazus/FAST` (GPL-3.0) | Funciones de daño de Hazus, hechas para Estados Unidos; FAST sin cambios desde 2022 |
+| SimCenter: `R2DTool`, `pelicun`*, `BrailsPlusPlus`* | Biblioteca de daño amplia, pero inventarios de Estados Unidos |
+| `riesgos/dlr-riesgos-frontend` | Demostrador andino de riesgos encadenados. El módulo de redes críticas* cubre Chile, Perú y Ecuador, no Colombia, y no tiene licencia |
+| `ccew-unibw/ccvi-data` (GPL-3.0) | Clima, conflicto y vulnerabilidad en celdas de 0,5° (unos 55 km): contexto regional, no urbano |
+| `fulton-ring/nri-future-risk` | Rescate del índice de riesgo futuro de FEMA: solo condados de Estados Unidos |
+| `em-dat/python_tutorials` y `em-test`* (MIT) | Útiles para contrastar pérdidas nacionales; el dato no baja a ciudad |
+| `bakerjw/seismic-hazard-and-risk` (MIT) | Cálculos de un libro de texto; sirve para enseñar en 301 |
+| `opengeos/geoai`, `eu-cdse/copernicus-browser`, Pythia, Pangeo, PO.DAAC, Earthdata | Herramientas y formación; no son métodos de riesgo |
+
+### No usar como fuente
+
+`invcble/Disaster-Risk-Analysis-Platform`, `Pray-d/Disaster-Risk-Monitoring…` y `adeel-iqbal/flood-probability-prediction-ann`: sin licencia y sin respaldo institucional. `ccusa/Disaster_Vulnerability_Map`: solo Estados Unidos, sin cambios desde 2021.
+
+### Por corregir en la página del portal (no se tocó)
+
+- TOMRAP: el enlace del Servicio Geológico Británico da 404. Hay copias en `dvalters/TOMRAP` y `patkyu/TOMRAP` (GPL-3.0, 2023); no se comprobó si son equivalentes.
+- «Mapeo de Asentamientos Informales» (MAIIA) se atribuye al Banco Mundial, pero el enlace es del BID.
+- «Perfil Colombia» del GEM no tiene enlace.
+- Un `<iframe>` de la sección «Data science para desastres» está escapado y puede verse como texto.
+- Risk Profiler (Canadá) no respondió. FEMA, USGS y BID rechazaron la consulta automática (403): comprobarlos en el navegador.
+
 ## Orden propuesto (una rebanada por sesión)
 
-1. Riesgos clave en 5.1 (brecha 2): la fuente ya está leída y desbloquea la síntesis.
-2. Medidas de adaptación, 5.4 (brechas 1 y 13): el estudio colombiano ya está en `_referencia/`.
+1. ~~Riesgos clave en 5.1 (brecha 2)~~: escrito el 2026-12-28; falta probar la escala con actores.
+2. ~~Medidas de adaptación, 5.4 (brechas 1 y 13)~~: escrito el 2026-12-28; faltan el cuaderno y los costos unitarios.
 3. Escenarios del IDEAM en 2.3 (brecha 3).
 4. Validación, 2.4 (brecha 6), y actualización del validador.
 5. Lluvia extrema en 305 con cuaderno (brecha 4).
@@ -65,11 +108,11 @@ El libro cubre bien la **amenaza** y el cálculo básico del riesgo. Lo que falt
 | [CCDR-tools](https://gfdrr.github.io/CCDR-tools/home.html) | Leídas: riesgo, amenazas hidrometeorológicas, pobreza, aire, recursos externos; validación, en parte |
 | [CLIMAAX](https://handbook.climaax.eu/intro.html) | Leídas: riesgos clave, gestión, seguimiento, incertidumbre, resumen de flujos. En parte: participación, escenarios, lluvia extrema, costa, sequía agrícola |
 | [IPCC AR6 GTI cap. 12](https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter12.pdf) | Solo tabla 12.1 |
-| [IPCC AR6 GTII cap. 12](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Chapter12.pdf) y [cap. 16](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Chapter16.pdf) | Parte de la tabla 12.6 y lista de riesgos clave representativos |
+| [IPCC AR6 GTII cap. 12](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Chapter12.pdf) y [cap. 16](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Chapter16.pdf) | Cap. 12: parte de la tabla 12.6. Cap. 16: parte del resumen ejecutivo y criterios de la sección 16.5.1 |
 | [IDEAM NT 2023-001](https://bart.ideam.gov.co/meteorologia/NOTAS_TECNICAS/NT_IDEAM-2023-001_METODOLOGIA_ESCENARIOS_CC.pdf) | Resumen y datos de entrada. Hay una guía más reciente (2026) sin leer |
 | [OMS/OPS 2021](https://www.paho.org/sites/default/files/2021-10/2021-cde-cliamte-change-vulnerability-assessment.pdf) | Solo estructura de pasos |
-| E2050, modelación de la adaptación (`Modelacion_Adaptacion_Riesgo_Colombia.pdf`) | Índice y parte del resumen ejecutivo |
-| GIZ 2023, *Climate Risk Sourcebook* (`libros_referencia`) | Solo índice |
+| E2050, modelación de la adaptación (`Modelacion_Adaptacion_Riesgo_Colombia.pdf`) | Resumen y secciones 3, 5.1, 6.1 y 7; el resto, en parte |
+| GIZ 2023, *Climate Risk Sourcebook* (`libros_referencia`) | Módulo de evaluación del riesgo e inicio del de adaptación |
 | [CLIMADA](https://climada-python.readthedocs.io/en/stable/user-guide/index.html) | Solo índice de módulos |
 | [GIRI](https://giri.unepgrid.ch/), [GlobalInfraRisk](https://vu-ivm.github.io/GlobalInfraRisk/), [Aqueduct](https://www.wri.org/aqueduct/tools) | Por la descripción de CCDR-tools o de buscador; sin leer |
 | [ISO 14091:2021](https://www.iso.org/standard/68508.html) | Solo resumen; el texto es de pago |

@@ -56,11 +56,12 @@ Esta lista convierte el libro en un procedimiento de trabajo. Sigue el flujo pro
 ## 6. Síntesis y medidas
 
 - [ ] Combinar la PAE con las reglas del capítulo anterior; no sumar PML ni mezclar índices con dinero.
-- [ ] Priorizar con las cuatro preguntas de [](51_sintesis_multiamenaza.md).
-- [ ] Proponer medidas por amenaza y proceso de la Ley 1523: conocimiento, reducción y manejo.
+- [ ] Calificar severidad (actual y futura), urgencia y capacidad de cada riesgo, contrastar con la tolerancia de los actores y asignar la prioridad ([](#riesgos-clave)).
+- [ ] Proponer medidas para los riesgos prioritarios, por proceso de la Ley 1523: conocimiento, reducción y manejo.
+- [ ] Evaluar cada medida: PAE con y sin ella, costo, riesgo residual y resultado en cada futuro ([](54_medidas_adaptacion.md)).
 - [ ] Declarar las cascadas no cuantificadas y los capítulos provisionales usados.
 
-**Producto:** síntesis multiamenaza y plan de medidas.
+**Producto:** síntesis multiamenaza, tabla de riesgos clave y medidas evaluadas.
 
 ## 7. Seguimiento
 

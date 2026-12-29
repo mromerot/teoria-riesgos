@@ -28,8 +28,8 @@ ${pasos_amenazas}
 
 ## 6. Síntesis y medidas
 - [ ] Combinar la PAE sin sumar PML ni mezclar índices con dinero
-- [ ] Priorización con las cuatro preguntas del libro
-- [ ] Medidas por amenaza y proceso de la Ley 1523
+- [ ] Riesgos clave: severidad, urgencia, capacidad y tolerancia (`resultados/06_sintesis/priorizacion.csv`)
+- [ ] Medidas por amenaza y proceso de la Ley 1523, con PAE con y sin medida (`medidas.csv`)
 - [ ] Cascadas no cuantificadas y capítulos provisionales usados, declarados
 
 ## 7. Seguimiento

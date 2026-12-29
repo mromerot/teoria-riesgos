@@ -41,16 +41,57 @@ Los análisis por amenaza asumen eventos independientes. En la realidad, un deto
 
 En el capítulo de calor se cita un estudio de extremos secos y cálidos compuestos en la cuenca del Orinoco {cite:p}`arias2025compound`. Como criterio de método, cuando no hay un modelo conjunto, la síntesis debe indicar qué cascadas no se cuantificaron en lugar de dar a entender que el riesgo total está completo.
 
-## 5. Priorizar
+(riesgos-clave)=
+## 5. Priorizar: riesgos clave
 
-El marco de CLIMAAX incluye un paso de evaluación de riesgos clave, donde se prioriza entre los riesgos individuales {cite:p}`climaax2025handbook`. Este libro no tiene una guía completa de ese paso (ver pendientes). Mientras se completa, la prioridad se justifica con cuatro preguntas que cada resultado debe responder:
+Un resultado grande no siempre es el más prioritario. CLIMAAX interpreta los resultados del cálculo en su contexto local para separar los **riesgos clave**, que pasan a la gestión, de los menos urgentes, que pasan a seguimiento {cite:p}`climaax2025handbook`. La evaluación se apoya en tres criterios que se influyen entre sí y se revisan de forma iterativa.
 
-1. ¿Qué tan grande es el impacto (PAE, pérdida máxima, personas expuestas)?
-2. ¿Qué tan probable es (periodo de retorno)?
-3. ¿Cuánto cambia con el clima futuro ([](../01_conceptos/12_riesgo_climatico.md))?
-4. ¿Qué tan incierto es el resultado, y qué tanto depende de datos globales en lugar de locales?
+| Criterio | Qué mira {cite:p}`climaax2025handbook` | De dónde sale en este libro |
+|---|---|---|
+| **Severidad**, actual y futura | Magnitud o frecuencia, consecuencias irreversibles, potencial de cascada | PAE, pérdida máxima y personas expuestas; cascadas de la sección 4; cálculo repetido con [](../02_metodologia/23_escenarios_climaticos.md) |
+| **Urgencia** | Rapidez del cambio, inicio súbito o lento, persistencia, momento en que ocurre | Diferencia entre severidad actual y futura; estacionalidad de la amenaza |
+| **Capacidad** | Recursos financieros, humanos, físicos, naturales y sociales para afrontar, adaptarse o transformar; medidas existentes o planeadas | [](../04_vulnerabilidad/43_vulnerabilidad_social.md), plan municipal vigente y consulta con los actores |
 
-Estas preguntas son criterio de método.
+El IPCC usa una lógica parecida para reconocer un riesgo clave: magnitud de las consecuencias, probabilidad, características temporales y capacidad de responder. No fija pesos: su influencia relativa depende del caso, pero en general el riesgo es mayor cuantos más criterios se cumplen {cite:p}`oneill2022key`.
+
+### Procedimiento
+
+1. **Listar los riesgos** con la forma «consecuencia para un sistema por una amenaza» (por ejemplo, pérdida de vivienda por inundación fluvial). Una misma amenaza puede dar varios riesgos.
+2. **Revisar que no falte ninguno.** Los ocho riesgos clave representativos del IPCC sirven de lista de control: costas bajas, ecosistemas, infraestructura y servicios críticos, nivel de vida, salud, seguridad alimentaria, seguridad hídrica, y paz y movilidad {cite:p}`oneill2022key`. Los que no se analizaron se declaran.
+3. **Calificar la severidad** actual y la futura por separado, con personas expertas y los resultados del análisis.
+4. **Calificar la urgencia y la capacidad**, y anotar la razón de cada calificación.
+5. **Contrastar con la tolerancia de la comunidad.** La guía de GIZ separa riesgos *aceptables* (no se piden medidas adicionales), *tolerables* (se piden, pero no a cualquier costo) e *intolerables* (se piden con urgencia aunque el costo sea alto), con un grupo representativo de actores {cite:p}`zebisch2023climate`. Este paso no lo reemplaza el cálculo.
+6. **Asignar la prioridad.** Para GIZ son urgentes los riesgos que las personas expertas consideran severos y que la comunidad percibe como intolerables {cite:p}`zebisch2023climate`.
+
+### Escala y regla de decisión
+
+CLIMAAX ofrece un protocolo y una plantilla de tablero para la calificación {cite:p}`climaax2025handbook`. Si se prefiere una versión corta, este libro propone la siguiente, que es criterio de método propio y debe acordarse con los actores antes de calificar:
+
+| Nivel | Severidad | Urgencia | Capacidad |
+|---|---|---|---|
+| 1 | Daño menor y recuperable | Sin cambio esperado en el horizonte | Alta: medidas en marcha y con recursos |
+| 2 | Daño moderado, un solo sector | Cambio lento | Media: medidas planeadas o parciales |
+| 3 | Daño alto o varios sectores | Aumento claro en el horizonte del plan | Baja: planes sin recursos |
+| 4 | Muertes, daño irreversible o en cascada | Ya ocurre o aumenta rápido | Muy baja: sin medidas |
+
+- **Prioridad muy alta:** severidad 4 (actual o futura) con urgencia o capacidad en 3 o 4.
+- **Prioridad alta:** severidad 3 o 4 que no cumple lo anterior.
+- **Seguimiento:** severidad 1 o 2 con urgencia 3 o 4.
+- **Prioridad baja:** el resto.
+- Un riesgo calificado como intolerable en el paso 5 sube al menos a prioridad alta.
+
+No se promedian los tres criterios: son escalas ordinales, y un promedio escondería un riesgo mortal detrás de una buena capacidad.
+
+### Ejemplo con datos inventados
+
+| Riesgo | Severidad actual | Severidad futura | Urgencia | Capacidad | Tolerancia | Confianza | Prioridad |
+|---|---|---|---|---|---|---|---|
+| Muertes por avenida torrencial | 4 | 4 | 4 | 3 | Intolerable | Media | Muy alta |
+| Daño a vivienda por inundación | 3 | 3 | 3 | 2 | Tolerable | Alta | Alta |
+| Estrés por calor en el trabajo | 2 | 2 | 4 | 3 | Tolerable | Media | Seguimiento |
+| Pérdida de playa por erosión | 1 | 2 | 2 | 3 | Aceptable | Baja | Baja |
+
+La columna **confianza** indica qué tanto depende la calificación de datos globales o de un solo modelo. Una confianza baja no rebaja la prioridad: señala dónde conviene invertir primero en conocimiento. Las medidas para los riesgos de prioridad alta y muy alta se evalúan en [](54_medidas_adaptacion.md).
 
 ## 6. Comunicar y monitorear
 
@@ -59,5 +100,5 @@ CLIMAAX señala que estimar primero el riesgo actual sirve de línea base para s
 ## Pendiente
 
 - Verificar cómo el Atlas agrega la PAE multiamenaza (suma directa o ajustes por traslape de eventos).
-- Redactar una guía del paso de riesgos clave de CLIMAAX con sus criterios, tras leer el capítulo completo del handbook.
+- Probar la escala de riesgos clave con actores de una ciudad y compararla con el tablero de CLIMAAX, cuya plantilla no se ha revisado.
 - Documentar el método de CLIMADA para combinar riesgos de varias amenazas sobre una misma exposición.

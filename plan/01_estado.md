@@ -51,8 +51,9 @@ Ninguno ha llegado a L2 (verificado) ni a L3 (validado con una ciudad).
 | 4 | Exposición | L1 (ampliado 2026-11-15) | Atlas, CLIMAAX, CCDR-tools, GHSL, Overture, IDESC, DANE | Plantilla de inventario; cifras del piloto de Cali sin publicar; conteos por manzana del DANE (censados o ajustados) |
 | 4 | Funciones de daño | L1 | Atlas, CLIMAAX | Estudios de vulnerabilidad física leídos |
 | 4 | Vulnerabilidad social | L1 | CCDR-tools, DNP, Atlas | Fórmula del DNP, ecuación de Moncho |
-| 5 | Síntesis multiamenaza | L1 | Atlas, Chen 2016 | Guía del paso de riesgos clave de CLIMAAX |
+| 5 | Síntesis multiamenaza | L1 | Atlas, Chen 2016, CLIMAAX, GIZ 2023, IPCC AR6 | Probar la escala de riesgos clave con actores |
 | 5 | Lista de verificación | L1 (ampliada 2026-11-15) | El libro, SIDRo y EVA, piloto de Cali | Probada con una ciudad (Cali); falta una segunda y otra amenaza |
+| 5 | Medidas de adaptación | L1 (nuevo 2026-12-28) | Estudio E2050 de INGENIAR, CLIMAAX, GIZ 2023, DNP | Vigencia de la tasa del DNP; costos unitarios; cuaderno con caso real |
 | R | Glosario | L1 | Ver cada término | Ampliar con PreventionWeb |
 
 ### Cuadernos (parte 3)
@@ -102,7 +103,8 @@ Ver la tabla de la sección 3 de `plan/00_plan.md`. Resumen de lo que falta: el 
 
 | Fecha | Rebanada | Resultado |
 |---|---|---|
-| 2026-12-28 | Cuaderno 317 y capítulo 301: $b$ corregido (1,06 → 1,21 ± 0,03, $M_c$ 4,4) con su sensibilidad al umbral; `__pycache__` fuera de git. Contraste con CCDR-tools, CLIMAAX y otras fuentes: `plan/02_brechas_climaticas.md` | Hecho, sin commit. Pendiente: aprobar el orden de las brechas |
+| 2026-12-28 | Cuaderno 317 y capítulo 301: $b$ corregido (1,06 → 1,21 ± 0,03, $M_c$ 4,4) con su sensibilidad al umbral; `__pycache__` fuera de git. Contraste con CCDR-tools, CLIMAAX y otras fuentes: `plan/02_brechas_climaticas.md` | Desplegado (`c7a6adb`) |
+| 2026-12-28 | 5.1: apartado de riesgos clave (severidad, urgencia, capacidad, tolerancia). Capítulo nuevo 5.4, medidas de adaptación. Lista 5.2 y plantilla de ciudad alineadas (`priorizacion.csv` y `medidas.csv` en el contrato). Revisión de los repositorios del portal en `plan/02_brechas_climaticas.md` | Construido sin avisos. Desplegado |
 | 2026-11-01 | Andamiaje, partes 1 a 3 y 4, despliegue | F0 |
 | 2026-11-02 | HIPs: capítulo 1.6, subsección «Definición según los HIPs» en los 12 capítulos de amenaza, índice `fuentes/hips_281.csv`, plantilla con códigos HIP | Hecho |
 | 2026-12-16 | Sequía: cuaderno piloto 320 (SPI y SPEI de Montería con `climate-indices`; fuente `scripts/cuadernos/nb320.py`), anidado bajo el capítulo 308, con subsección «Ejemplo aplicado» y 4 referencias nuevas (CHIRPS, McKee 1993, Vicente-Serrano 2010, climate-indices) | Hecho. Hallazgos: CHIRPS y TerraClimate acuerdan en menos de un tercio de los meses de sequía; el SPEI agrava 2019–2021; sequía en curso en 2026 con El Niño fuerte. Pendiente: contrastar con estaciones IDEAM (Los Garzones), extender el SPEI después de 2021 (ERA5-Land o Hargreaves con CHIRTS), recalcular cuando CHIRPS cierre 2026 |
