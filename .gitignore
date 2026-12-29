@@ -12,3 +12,7 @@ fuentes/fichas/
 
 # Línea base: caché grande de TerraClimate (los límites y el ONI sí se versionan)
 book/recursos/linea_base/datos/terraclimate_*.nc
+
+# Compilados de Python
+__pycache__/
+*.pyc

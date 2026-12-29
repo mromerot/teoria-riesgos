@@ -78,7 +78,7 @@ md(r'''
 
 La relación $\log_{10} N = a - b\,M$ da el número $N$ de sismos de magnitud mayor o igual a $M$. El parámetro $b$ (cerca de 1 en muchas regiones) mide la proporción de sismos pequeños y grandes, y $a$ el nivel de actividad. Ambos alimentan el análisis probabilista de amenaza.
 
-El ajuste debe usar solo magnitudes por encima de la **magnitud de completitud** $M_c$, la menor magnitud desde la cual el catálogo registra todos los eventos. La estimamos con el método del máximo de la curvatura (el bin con más eventos) y calculamos $b$ de dos formas: regresión sobre la curva acumulada y máxima verosimilitud (Aki, 1965; Utsu, 1966), que es la más usada.
+El ajuste debe usar solo magnitudes por encima de la **magnitud de completitud** $M_c$, la menor magnitud desde la cual el catálogo registra todos los eventos. La estimamos con el método del máximo de la curvatura: se busca el intervalo de 0,1 con más eventos y, como ese intervalo puede estar incompleto, se toma como $M_c$ el siguiente. Luego calculamos $b$ de dos formas: regresión sobre la curva acumulada y máxima verosimilitud (Aki, 1965; Utsu, 1966), que es la más usada.
 ''')
 
 code(r'''
@@ -86,12 +86,13 @@ def gr(mags, bin_=0.1):
     bins = np.round(np.arange(mags.min(), mags.max() + bin_, bin_), 2)
     h, edges = np.histogram(mags, bins=bins)
     centros = edges[:-1] + bin_ / 2
-    mc = centros[np.argmax(h)]                       # máximo de curvatura
+    mc_centro = centros[np.argmax(h)]                # máximo de curvatura (centro del intervalo)
+    mc = np.round(mc_centro + bin_ / 2, 1)           # Mc: intervalo siguiente al del máximo
     sel = mags[mags >= mc]
-    b_ml = np.log10(np.e) / (sel.mean() - (mc - bin_ / 2))   # Aki-Utsu
+    b_ml = np.log10(np.e) / (sel.mean() - (mc - bin_ / 2))   # Aki-Utsu: medio intervalo bajo la menor magnitud
     b_se = b_ml / np.sqrt(len(sel))
-    acum = np.array([(sel >= m).sum() for m in centros[centros >= mc]])
-    m_ac = centros[centros >= mc]
+    acum = np.array([(sel >= m).sum() for m in centros[centros >= mc_centro]])
+    m_ac = centros[centros >= mc_centro]
     ok = acum > 0
     sl, ic, rr, _, _ = stats.linregress(m_ac[ok], np.log10(acum[ok]))
     return dict(mc=mc, n=len(sel), b_ml=b_ml, b_se=b_se, b_ls=-sl, a_ls=ic, r2=rr**2, m=m_ac[ok], logn=np.log10(acum[ok]), centros=centros, h=h)
@@ -112,6 +113,8 @@ print(f"b por regresión acumulada:  {g['b_ls']:.2f}  (R² = {g['r2']:.3f})")
 
 md(r'''
 Si $M_c$ es mayor que 3,0, los sismos entre 3,0 y $M_c$ **no** forman parte del ajuste: incluirlos subestima $b$. La regresión sobre la curva acumulada no es independiente entre puntos y suele sesgar el resultado, por eso se prefiere la máxima verosimilitud.
+
+El resultado depende del umbral: conviene repetir el cálculo con $M_c$ un intervalo arriba y uno abajo, porque el error ± que se imprime solo mide el tamaño de la muestra, no la elección de $M_c$.
 ''')
 
 md(r'''

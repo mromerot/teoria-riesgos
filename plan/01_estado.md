@@ -1,12 +1,12 @@
 # Estado del proyecto «Teoría y métodos de análisis de riesgos»
 
-Última actualización: 2026-12-16.
+Última actualización: 2026-12-28.
 **Regla:** al cerrar una rebanada, actualizar nivel, fecha y pendientes aquí. El plan está en `plan/00_plan.md`.
 
 ## Fases
 
 - [x] **F0. Andamiaje**: 5 partes, 12 amenazas, glosario, plantilla de ciudad, skill `/nueva-ciudad`, diseño con la identidad de EVA, sitio en https://mromerot.github.io/teoria-riesgos/, enlaces desde `mromerot.github.io` y `/web`.
-  - [ ] Desplegar el último commit local (diseño, vendavales, cuadernos 313 a 315).
+  - [x] Desplegar el último commit local (diseño, vendavales, cuadernos 313 a 315).
 - [ ] **F1. Orden y base**
   - [x] `plan/00_plan.md` y `plan/01_estado.md` (2026-11-02)
   - [ ] `CLAUDE.md` del proyecto (escrito el 2026-11-02, falta aprobación)
@@ -102,6 +102,7 @@ Ver la tabla de la sección 3 de `plan/00_plan.md`. Resumen de lo que falta: el 
 
 | Fecha | Rebanada | Resultado |
 |---|---|---|
+| 2026-12-28 | Cuaderno 317 y capítulo 301: $b$ corregido (1,06 → 1,21 ± 0,03, $M_c$ 4,4) con su sensibilidad al umbral; `__pycache__` fuera de git. Contraste con CCDR-tools, CLIMAAX y otras fuentes: `plan/02_brechas_climaticas.md` | Hecho, sin commit. Pendiente: aprobar el orden de las brechas |
 | 2026-11-01 | Andamiaje, partes 1 a 3 y 4, despliegue | F0 |
 | 2026-11-02 | HIPs: capítulo 1.6, subsección «Definición según los HIPs» en los 12 capítulos de amenaza, índice `fuentes/hips_281.csv`, plantilla con códigos HIP | Hecho |
 | 2026-12-16 | Sequía: cuaderno piloto 320 (SPI y SPEI de Montería con `climate-indices`; fuente `scripts/cuadernos/nb320.py`), anidado bajo el capítulo 308, con subsección «Ejemplo aplicado» y 4 referencias nuevas (CHIRPS, McKee 1993, Vicente-Serrano 2010, climate-indices) | Hecho. Hallazgos: CHIRPS y TerraClimate acuerdan en menos de un tercio de los meses de sequía; el SPEI agrava 2019–2021; sequía en curso en 2026 con El Niño fuerte. Pendiente: contrastar con estaciones IDEAM (Los Garzones), extender el SPEI después de 2021 (ERA5-Land o Hargreaves con CHIRTS), recalcular cuando CHIRPS cierre 2026 |

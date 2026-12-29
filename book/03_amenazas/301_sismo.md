@@ -92,15 +92,16 @@ El cuaderno [](317_sismicidad_colombia.ipynb) descarga el catálogo del USGS par
 |---|---|
 | Eventos del catálogo | 4 201 |
 | Sismos superficiales (hasta 70 km) / intermedios (70 a 300 km) | 2 290 / 1 910 |
-| Magnitud de completitud ($M_c$, máximo de la curvatura) | 4,3 |
-| $b$ por máxima verosimilitud (Aki-Utsu), sismos con $M \ge M_c$ | 1,06 ± 0,02 |
+| Magnitud de completitud ($M_c$, intervalo siguiente al máximo de la curvatura) | 4,4 |
+| $b$ por máxima verosimilitud (Aki-Utsu), sismos con $M \ge M_c$ | 1,21 ± 0,03 |
 | $b$ por regresión sobre la curva acumulada | 0,93 |
 
 Lo que enseña el ejemplo:
 
 - **Completitud primero.** El ajuste de Gutenberg-Richter solo vale para magnitudes sobre $M_c$. Con un catálogo global la completitud es mayor que con el del SGC. Los catálogos son incompletos por naturaleza, porque los analistas se concentran en los eventos mayores a medida que crece el volumen de datos {cite:p}`woessner2005completeness,mignan2012completeness,arrowsmith2022bigdata`, y la completitud no es constante: cae de forma transitoria durante las secuencias densas de réplicas {cite:p}`hainzl2016incompleteness`.
 - **Mejorar el catálogo cambia lo que se ve.** Como los sismos pequeños son mucho más numerosos que los grandes, mejorar la detección tiene un gran efecto: con *template matching* el catálogo del sur de California pasó de 180 000 a 1,81 millones de eventos {cite:p}`ross2019hidden`. Aun así, los catálogos de alta resolución presentan incompletitud e inconsistencias en la distribución magnitud-frecuencia que pueden ser problemáticas en aplicaciones de amenaza {cite:p}`herrmann2020inconsistencies`.
-- **Dos estimadores de $b$ dan resultados distintos.** La regresión sobre la curva acumulada y la máxima verosimilitud difieren en 0,13; para una tasa de recurrencia se prefiere la segunda ($\beta = b \ln 10$, ver la tabla anterior).
+- **Dos estimadores de $b$ dan resultados distintos.** La regresión sobre la curva acumulada y la máxima verosimilitud difieren en 0,28; para una tasa de recurrencia se prefiere la segunda ($\beta = b \ln 10$, ver la tabla anterior).
+- **El umbral pesa más que el error estadístico.** Con $M_c$ de 4,3, 4,4 y 4,5, la máxima verosimilitud da $b$ de 1,14, 1,21 y 1,23. El ± de la tabla solo refleja el tamaño de la muestra, así que hay que reportar también esta sensibilidad.
 - **La caja de búsqueda no es el país.** Incluye parte de Ecuador, Perú, Venezuela y Panamá, y los mayores sismos del listado (por ejemplo, el de Ecuador de 2016, de magnitud 7,8) no son colombianos. Para una ciudad hay que delimitar las fuentes que la afectan.
 - **El catálogo USGS no reemplaza al del SGC** para un estudio de amenaza.
 

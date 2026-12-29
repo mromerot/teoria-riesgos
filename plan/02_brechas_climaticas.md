@@ -1,0 +1,77 @@
+# Qué falta para completar el sistema de análisis de riesgo climático
+
+Fecha: 2026-12-28. Contrasta el libro con marcos de referencia. Es un documento de trabajo; no se publica.
+
+**Cómo se hizo.** Se leyeron índices y páginas de método de CCDR-tools y CLIMAAX, se recorrió la sección Desastres del portal como mapa de fuentes (los enlaces se siguieron solo en parte) y se comparó con el texto de los capítulos, sin sus bibliografías. Estado de lectura de cada fuente: última tabla.
+
+## Conclusión
+
+El libro cubre bien la **amenaza** y el cálculo básico del riesgo. Lo que falta está sobre todo **después del cálculo** (priorizar, evaluar medidas, decidir y hacer seguimiento) y en los **impactos que no son daño a edificios** (salud, agua, servicios esenciales, medios de vida).
+
+## Prioridad 1: sin esto el análisis climático queda incompleto
+
+| # | Brecha | Qué hay hoy | Qué incluir | Fuente base | Dónde |
+|---|---|---|---|---|---|
+| 1 | **Evaluación de medidas de adaptación** | Tablas de medidas por proceso de la Ley 1523, sin efecto ni costo. «Costo-beneficio» aparece una vez en el libro | PAE con y sin medida, costo-beneficio, curva PAE–inversión, límite de la adaptación, riesgo residual, soluciones basadas en la naturaleza | Estudio E2050 de modelación de la adaptación (inundación, huracán, deslizamientos, sequía e incendios en Colombia); CLIMADA (`MeasureSet`, `CostBenefit`); CLIMAAX, gestión del riesgo climático | Capítulo nuevo 5.4 |
+| 2 | **Riesgos clave: severidad, urgencia y capacidad** | 5.1 tiene cuatro preguntas propias y declara el pendiente; «urgencia» no aparece en el libro | Protocolo de puntuación, riesgo actual y futuro, capacidad, tablero de prioridades | CLIMAAX, *Key Risk Assessment*; GIZ 2023, módulo de evaluación; IPCC AR6 GTII cap. 16 (ocho riesgos clave representativos) | Ampliar 5.1 |
+| 3 | **Escenarios oficiales de Colombia** | Pendiente en 1.2 y 2.3; el libro usa CMIP6 global y NEX-GDDP | Escenarios del IDEAM con CMIP6 (cuatro SSP, 0,1°, percentiles 5 y 95). **Límite:** la nota técnica de temperatura usa datos **mensuales**, así que no basta para extremos diarios | IDEAM NT 2023-001; IPCC AR6 GTI cap. 12 (región noroccidental de Suramérica) | 2.3 y 1.2 |
+| 4 | **Lluvia extrema e inundación pluvial** | 3.5 define la inundación pluvial y cita estudios, sin un procedimiento; las curvas IDF solo están en 304 y 316 | Umbrales de lluvia por impacto, IDF actuales y futuras, cambio de magnitud y frecuencia, base de eventos e impactos | CLIMAAX, *Extreme precipitation*; estudios colombianos de IDF por verificar | Sección en 305 y cuaderno |
+| 5 | **Salud y clima (dengue, calor)** | «Dengue» aparece una vez, en la tabla HIPs; ya la necesitan Leticia y Sincelejo | Evaluación de vulnerabilidad y adaptación en seis pasos, idoneidad para el vector, mortalidad por calor | OMS/OPS 2021; IPCC AR6 GTII cap. 12 (tabla 12.1 y riesgo clave 4) | Capítulo nuevo 3.21 |
+| 6 | **Validación y sensibilidad** | Mencionadas por capítulo; no hay un procedimiento común | Pruebas de cordura (unidades, monotonía, límites físicos), contraste con pérdidas observadas y con GIRI o ThinkHazard, sensibilidad de amenaza, función y umbral | CCDR-tools, *Validation*; CLIMADA (`unsequa`) | Capítulo nuevo 2.4 y `verificar_salida.py` |
+
+## Prioridad 2: completa la cobertura
+
+| # | Brecha | Qué incluir | Fuente base | Dónde |
+|---|---|---|---|---|
+| 7 | **Infraestructura crítica y servicios** (dos menciones) | Exposición y daño en redes, interrupción del servicio, efecto en cadena | GlobalInfraRisk (IVM-VU); GIRI (CDRI/UNEP); CLIMAAX, aeropuertos | Capítulo nuevo 4.4 |
+| 8 | **Seguridad hídrica** | Oferta frente a demanda, caudal futuro, estacionalidad, retroceso glaciar | WRI Aqueduct; AR6 GTII cap. 12 (riesgo clave 3); datos del IDEAM | Ampliar 308 |
+| 9 | **Sequía agrícola** | Pérdida de rendimiento e ingreso; mapas de estrés (FAO ASI) | CLIMAAX, *Agricultural drought*; E2050 (maíz y arroz) | Ampliar 308 y 4.2 |
+| 10 | **Inundación costera** | El método está dentro de 306; falta el flujo completo de amenaza a daño, con ascenso del nivel del mar | CLIMAAX, *Coastal flooding*; CCDR-tools (Deltares, Aqueduct, UNEP/CDRI) | Sección propia en 306 y cuaderno |
+| 11 | **Riesgo y pobreza** | Mapas bivariados de riesgo y pobreza; equidad | CCDR-tools, *Risk and poverty*. Preferir pobreza multidimensional del DANE al índice de riqueza de Meta | Ampliar 4.3 |
+| 12 | **Participación y cadenas de impacto** | Actores por paso, dueños del riesgo, género y grupos marginados, cadenas de impacto | CLIMAAX, *Participatory processes*; GIZ 2023; ISO 14091 | 2.1 y `01_alcance.md.tpl` |
+| 13 | **Decisión bajo incertidumbre profunda** | Toma robusta de decisiones, trayectorias de adaptación, matriz de escenarios | E2050, sección 3; CLIMAAX, escenarios propios | 2.3 y 5.4 |
+| 14 | **Alerta basada en impacto y acción anticipatoria** | Paso del análisis a umbrales de alerta | OMM-N.º 1150 | 5.4 o 5.3 |
+| 15 | **Seguimiento y evaluación** | Indicadores por amenaza y periodo de reevaluación | CLIMAAX, *Monitoring and evaluation* | Ampliar 5.2 |
+| 16 | **Marco de cambio climático de Colombia** | Ley 1931 de 2018 y planes territoriales de cambio climático; Decreto 1807 de 2014 (estudios de riesgo en ordenamiento). No aparecen en 1.3 | Texto oficial, por leer | Ampliar 1.3 |
+
+## Prioridad 3: útil, no bloquea
+
+- **Metadatos RDLS** (Risk Data Library) para las salidas de cada ciudad: añadir al contrato de salida.
+- **Contaminación del aire** (PM2,5): CCDR-tools la trata como factor ambiental, no como amenaza climática en sí. Sirve como compuesto con incendios.
+- **Ola de calor marina, acidificación y granizo:** figuran entre los factores climáticos de impacto del AR6. Solo si una ciudad los necesita.
+- **Atribución de eventos extremos, y pérdidas y daños:** conceptos para la parte 1.
+
+## Qué no incluir
+
+- Nieve, ventiscas y tormentas de viento invernales (CLIMAAX): no aplican a ciudades de Colombia.
+- Datos precalculados europeos de CLIMAAX (EURO-CORDEX, EFFIS, E-HYPE): se toma el método, no los datos.
+- Fathom: licencia comercial. Usar JRC, Aqueduct, UNEP/CDRI o Deltares, que CCDR-tools marca como abiertos.
+- Del portal, como fuentes del libro: prensa, videos y repositorios individuales sin respaldo institucional.
+
+## Orden propuesto (una rebanada por sesión)
+
+1. Riesgos clave en 5.1 (brecha 2): la fuente ya está leída y desbloquea la síntesis.
+2. Medidas de adaptación, 5.4 (brechas 1 y 13): el estudio colombiano ya está en `_referencia/`.
+3. Escenarios del IDEAM en 2.3 (brecha 3).
+4. Validación, 2.4 (brecha 6), y actualización del validador.
+5. Lluvia extrema en 305 con cuaderno (brecha 4).
+6. Salud, 3.21 (brecha 5), probado con Leticia o Sincelejo.
+7. Prioridad 2, según lo que pida la siguiente ciudad.
+
+## Estado de lectura de las fuentes
+
+| Fuente | Estado |
+|---|---|
+| [CCDR-tools](https://gfdrr.github.io/CCDR-tools/home.html) | Leídas: riesgo, amenazas hidrometeorológicas, pobreza, aire, recursos externos; validación, en parte |
+| [CLIMAAX](https://handbook.climaax.eu/intro.html) | Leídas: riesgos clave, gestión, seguimiento, incertidumbre, resumen de flujos. En parte: participación, escenarios, lluvia extrema, costa, sequía agrícola |
+| [IPCC AR6 GTI cap. 12](https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter12.pdf) | Solo tabla 12.1 |
+| [IPCC AR6 GTII cap. 12](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Chapter12.pdf) y [cap. 16](https://www.ipcc.ch/report/ar6/wg2/downloads/report/IPCC_AR6_WGII_Chapter16.pdf) | Parte de la tabla 12.6 y lista de riesgos clave representativos |
+| [IDEAM NT 2023-001](https://bart.ideam.gov.co/meteorologia/NOTAS_TECNICAS/NT_IDEAM-2023-001_METODOLOGIA_ESCENARIOS_CC.pdf) | Resumen y datos de entrada. Hay una guía más reciente (2026) sin leer |
+| [OMS/OPS 2021](https://www.paho.org/sites/default/files/2021-10/2021-cde-cliamte-change-vulnerability-assessment.pdf) | Solo estructura de pasos |
+| E2050, modelación de la adaptación (`Modelacion_Adaptacion_Riesgo_Colombia.pdf`) | Índice y parte del resumen ejecutivo |
+| GIZ 2023, *Climate Risk Sourcebook* (`libros_referencia`) | Solo índice |
+| [CLIMADA](https://climada-python.readthedocs.io/en/stable/user-guide/index.html) | Solo índice de módulos |
+| [GIRI](https://giri.unepgrid.ch/), [GlobalInfraRisk](https://vu-ivm.github.io/GlobalInfraRisk/), [Aqueduct](https://www.wri.org/aqueduct/tools) | Por la descripción de CCDR-tools o de buscador; sin leer |
+| [ISO 14091:2021](https://www.iso.org/standard/68508.html) | Solo resumen; el texto es de pago |
+| [UNDRR, guía técnica de evaluación integral del riesgo (2022)](https://www.undrr.org/publication/technical-guidance-comprehensive-risk-assessment-and-planning-context-climate-change) | Sin leer (el sitio bloquea la descarga automática); abrir en el navegador |
+| [OMM-N.º 1150](https://library.wmo.int/records/item/60078-directrices-de-la-omm-sobre-servicios-de-prediccion-y-aviso-multirriesgos-que-tienen-en-cuenta-los-impactos) | Solo resultado de búsqueda |
